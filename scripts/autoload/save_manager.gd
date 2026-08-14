@@ -50,8 +50,9 @@ func load_save() -> void:
 	iap_owned = parsed.get("iap_owned", [])
 	settings = parsed.get("settings", settings)
 	stats = parsed.get("stats", stats)
-	max_level_unlocked = parsed.get("max_level_unlocked", 1)
+	max_level_unlocked = int(parsed.get("max_level_unlocked", 1))
 	levels_cleared = parsed.get("levels_cleared", [])
+	_normalize_levels_cleared()
 	unlocked_towers = parsed.get("unlocked_towers", [])
 	encountered_enemies = parsed.get("encountered_enemies", [])
 	building_fragments = int(parsed.get("building_fragments", 0))
@@ -106,8 +107,51 @@ func reset_all_progress() -> void:
 	save_game()
 
 
+func _level_cleared(level_id: int) -> bool:
+	for v in levels_cleared:
+		if int(v) == level_id:
+			return true
+	return false
+
+
+func _normalize_levels_cleared() -> void:
+	var normalized: Array = []
+	for v in levels_cleared:
+		var lid := int(v)
+		if lid <= 0 or lid in normalized:
+			continue
+		normalized.append(lid)
+	levels_cleared = normalized
+
+
+func _backfill_levels_from_progress() -> void:
+	var changed := false
+	for lid in range(1, maxi(1, max_level_unlocked)):
+		if not _level_cleared(lid):
+			levels_cleared.append(lid)
+			changed = true
+	for ch in GameData.chapters:
+		if typeof(ch) != TYPE_DICTIONARY:
+			continue
+		var ids: Array[int] = GameData.chapter_level_ids(ch)
+		if ids.is_empty():
+			continue
+		var last_id: int = ids[ids.size() - 1]
+		if not _level_cleared(last_id):
+			continue
+		for cid_lid in ids:
+			if not _level_cleared(cid_lid):
+				levels_cleared.append(cid_lid)
+				changed = true
+	if changed:
+		_normalize_levels_cleared()
+		save_game()
+
+
 func _ensure_content_defaults() -> void:
 	var changed := false
+	_normalize_levels_cleared()
+	_backfill_levels_from_progress()
 	for tid in GameData.get_starter_towers():
 		if tid not in unlocked_towers:
 			unlocked_towers.append(tid)
@@ -120,7 +164,7 @@ func _ensure_content_defaults() -> void:
 			continue
 		if tid in unlocked_towers:
 			continue
-		if need in levels_cleared or max_level_unlocked > need:
+		if need in levels_cleared or _level_cleared(need) or max_level_unlocked > need:
 			unlocked_towers.append(tid)
 			changed = true
 	if "scout" not in encountered_enemies:
@@ -213,7 +257,7 @@ func is_chapter_unlocked(chapter_id: int) -> bool:
 	var last_id: int = GameData.chapter_last_level_id(prev)
 	if last_id <= 0:
 		return false
-	return max_level_unlocked > last_id or last_id in levels_cleared
+	return max_level_unlocked > last_id or _level_cleared(last_id)
 
 
 func is_chapter_complete(chapter_id: int) -> bool:
@@ -221,7 +265,7 @@ func is_chapter_complete(chapter_id: int) -> bool:
 	if ch.is_empty():
 		return false
 	for lid in GameData.chapter_level_ids(ch):
-		if lid not in levels_cleared:
+		if not _level_cleared(lid):
 			return false
 	return true
 
@@ -230,7 +274,7 @@ func get_chapter_cleared_count(chapter_id: int) -> int:
 	var n: int = 0
 	var ch: Dictionary = GameData.get_chapter(chapter_id)
 	for lid in GameData.chapter_level_ids(ch):
-		if lid in levels_cleared:
+		if _level_cleared(lid):
 			n += 1
 	return n
 
@@ -297,8 +341,9 @@ func grant_tower_unlocks_for_level(level_id: int) -> Array:
 
 
 func complete_level(level_id: int, _first_time: bool = false) -> Array:
-	if level_id not in levels_cleared:
+	if not _level_cleared(level_id):
 		levels_cleared.append(level_id)
+		_normalize_levels_cleared()
 	var max_levels := maxi(1, GameData.levels.size())
 	if level_id >= max_level_unlocked and level_id < max_levels:
 		max_level_unlocked = level_id + 1
@@ -319,6 +364,8 @@ func get_level_stars(level_id: int, nightmare: bool = false) -> int:
 
 
 func is_nightmare_unlocked(level_id: int) -> bool:
+	if not is_level_unlocked(level_id):
+		return false
 	var cid: int = GameData.get_chapter_id_for_level(level_id)
 	if cid <= 0:
 		return false

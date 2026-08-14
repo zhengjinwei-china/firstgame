@@ -1,6 +1,7 @@
 extends Control
 
 var _picker: CanvasLayer
+var _picker_ignore_touch_until_ms: int = 0
 var _chapter: Dictionary = {}
 var _nodes: Array[PlanetNode] = []
 var _selected_id: int = 0
@@ -263,6 +264,9 @@ func _on_node_chosen(level_id: int) -> void:
 	if not SaveManager.is_level_unlocked(level_id):
 		_flash("通关上一关解锁", StyleBTheme.PATH_ORANGE)
 		return
+	if _selected_id == level_id and SaveManager.is_nightmare_unlocked(level_id):
+		_open_difficulty_picker(level_id)
+		return
 	_select_level(level_id, false)
 
 
@@ -321,9 +325,13 @@ func _on_level_pressed(level_id: int) -> void:
 	if not SaveManager.is_level_unlocked(level_id):
 		return
 	if SaveManager.is_nightmare_unlocked(level_id):
-		_show_difficulty_picker(level_id)
+		_open_difficulty_picker(level_id)
 		return
 	_enter_level(level_id, false)
+
+
+func _open_difficulty_picker(level_id: int) -> void:
+	call_deferred("_show_difficulty_picker", level_id)
 
 
 func _enter_level(level_id: int, nightmare: bool) -> void:
@@ -337,6 +345,7 @@ func _enter_level(level_id: int, nightmare: bool) -> void:
 
 func _show_difficulty_picker(level_id: int) -> void:
 	_close_picker()
+	_picker_ignore_touch_until_ms = Time.get_ticks_msec() + 280
 	_picker = CanvasLayer.new()
 	_picker.layer = 60
 	add_child(_picker)
@@ -345,6 +354,9 @@ func _show_difficulty_picker(level_id: int) -> void:
 	dim.color = Color(0, 0, 0, 0.72)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	dim.gui_input.connect(func(ev: InputEvent) -> void:
+		if Time.get_ticks_msec() < _picker_ignore_touch_until_ms:
+			dim.accept_event()
+			return
 		if (ev is InputEventMouseButton and ev.pressed) or (ev is InputEventScreenTouch and ev.pressed):
 			_close_picker()
 			dim.accept_event()

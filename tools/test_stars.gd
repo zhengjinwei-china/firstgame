@@ -74,6 +74,16 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	SaveManager.levels_cleared = prev_cleared
+	var prev_max: int = SaveManager.max_level_unlocked
+	SaveManager.max_level_unlocked = 6
+	SaveManager.levels_cleared = [5]
+	SaveManager._backfill_levels_from_progress()
+	if not SaveManager.is_nightmare_unlocked(1):
+		push_error("backfill from max_level should unlock chapter nightmare")
+		get_tree().quit(1)
+		return
+	SaveManager.max_level_unlocked = prev_max
+	SaveManager.levels_cleared = prev_cleared
 	var nm: Dictionary = SaveManager.record_run_stars(99, 3, true)
 	if int(nm.get("fragments_gained", 0)) != 2:
 		push_error("nightmare 3-star should grant 2 fragments")
