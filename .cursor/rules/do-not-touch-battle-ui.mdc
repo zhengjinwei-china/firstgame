@@ -1,0 +1,25 @@
+---
+description: 改选章/选关/菜单等 UI 时，禁止改动战斗关卡界面布局
+alwaysApply: true
+---
+
+# 战斗界面勿动
+
+改选章、选关、主菜单、商店、图鉴等 **非战斗** UI 时，**不要修改**关卡战斗界面。
+
+战斗网格上移、HUD 贴顶、建造栏空隙，是 `stretch/aspect=expand` 下必须单独处理的布局。不要为了别的屏幕去改这里。
+
+## 禁止改动（除非用户明确说改战斗/关卡里的界面）
+
+- `scripts/battle/**`（尤其 `battle_scene.gd` 的 `_layout_bottom_ui` / `_apply_battle_map_shift`、`map_layout.gd` 的 `GRID_ORIGIN`、`map_visuals.gd`）
+- `scenes/battle/**`
+- `scripts/ui/hud_controller.gd`、`scripts/ui/tower_build_card.gd`、`scripts/ui/tower_inspect_panel.gd`（战斗 HUD / 建造栏 / 升级弹窗）
+
+## 可以改
+
+- `scripts/ui/chapter_select.gd`、`level_select.gd`、`chapter_wheel.gd`、`map_hud.gd`
+- `scripts/ui/ui_chrome.gd` 的 `safe_insets()`（只给选章/选关用）
+- 主菜单、商店、图鉴、科技树等场景
+
+战斗场景有自己的 `_canvas_safe_insets()`，**不要**改成调用 `UiChrome.safe_insets()`。
+**不要**改 `MapLayout.GRID_ORIGIN` 去迁就别的 UI。

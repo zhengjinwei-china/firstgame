@@ -1,0 +1,178 @@
+class_name PlanetNode
+extends Control
+
+signal chosen(level_id: int)
+
+var level_id: int = 1
+var planet_id: String = "earth"
+var title_text: String = ""
+var locked: bool = false
+var is_boss: bool = false
+var is_current: bool = false
+var stars: int = 0
+var label_on_right: bool = true
+var _r: float = 72.0
+var _tex: TextureRect
+var _name: Label
+var _name_chip: PanelContainer
+var _back: Control
+var _fx: Control
+var _built: bool = false
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	focus_mode = Control.FOCUS_ALL
+	_ensure()
+
+
+func setup(entry: Dictionary, is_locked: bool, star_count: int, selected: bool, on_right: bool) -> void:
+	level_id = int(entry.get("level_id", 1))
+	planet_id = str(entry.get("planet", "earth"))
+	title_text = str(entry.get("title", "关卡 %d" % level_id))
+	locked = is_locked
+	is_boss = bool(entry.get("boss", false))
+	is_current = selected
+	stars = star_count
+	label_on_right = on_right
+	_refresh_radius()
+	_ensure()
+	_name.text = "%d  %s" % [level_id, title_text]
+	StyleBTheme.style_on_space(_name, StyleBTheme.TEXT_DIM if locked else Color(1, 0.97, 0.9, 1))
+	GameArt.apply_planet_orb(_tex, planet_id, locked)
+	_apply_size()
+	set_process(is_current and not locked)
+	queue_redraw()
+	_layout()
+
+
+func set_current(on: bool) -> void:
+	is_current = on
+	_refresh_radius()
+	_apply_size()
+	set_process(is_current and not locked)
+	queue_redraw()
+	_layout()
+
+
+func _refresh_radius() -> void:
+	_r = 86.0 if is_boss else 74.0
+	if is_current and not locked:
+		_r += 8.0
+
+
+func _apply_size() -> void:
+	custom_minimum_size = Vector2(320, _r * 2.0 + 44.0)
+	size = custom_minimum_size
+
+
+func planet_center() -> Vector2:
+	return Vector2(_r + 6.0 if label_on_right else size.x - _r - 6.0, _r + 4.0)
+
+
+func clearance() -> float:
+	return _r * 1.24 + 8.0
+
+
+func _ensure() -> void:
+	if _built:
+		return
+	_built = true
+	_back = Control.new()
+	_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_back.draw.connect(_on_back_draw)
+	add_child(_back)
+	_tex = TextureRect.new()
+	_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_tex.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	add_child(_tex)
+	_name_chip = PanelContainer.new()
+	_name_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	StyleBTheme.style_hud_chip(_name_chip)
+	add_child(_name_chip)
+	_name = Label.new()
+	_name.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_name.clip_text = false
+	_name.add_theme_font_size_override("font_size", 15)
+	_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	StyleBTheme.style_on_space(_name, Color(1, 0.97, 0.9, 1))
+	_name_chip.add_child(_name)
+	_fx = Control.new()
+	_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fx.draw.connect(_on_fx_draw)
+	add_child(_fx)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED:
+		_layout()
+
+
+func _layout() -> void:
+	if not _built:
+		return
+	var pc: Vector2 = planet_center()
+	var d: float = _r * 2.0
+	_tex.position = pc - Vector2(d, d) * 0.5
+	_tex.size = Vector2(d, d)
+	_name_chip.reset_size()
+	var ns: Vector2 = _name_chip.get_combined_minimum_size()
+	ns.x = maxf(ns.x, 72.0)
+	ns.y = maxf(ns.y, 28.0)
+	_name_chip.size = ns
+	if label_on_right:
+		_name_chip.position = Vector2(pc.x + _r + 8.0, pc.y - ns.y * 0.5)
+		_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	else:
+		_name_chip.position = Vector2(pc.x - _r - 8.0 - ns.x, pc.y - ns.y * 0.5)
+		_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	if _fx:
+		_fx.position = Vector2.ZERO
+		_fx.size = size
+	if _back:
+		_back.position = Vector2.ZERO
+		_back.size = size
+
+
+func _gui_input(event: InputEvent) -> void:
+	if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
+	or (event is InputEventScreenTouch and event.pressed):
+		chosen.emit(level_id)
+		accept_event()
+
+
+func _process(_delta: float) -> void:
+	if is_current and not locked:
+		queue_redraw()
+
+
+func _draw() -> void:
+	_layout()
+	if _back:
+		_back.queue_redraw()
+	if _fx:
+		_fx.queue_redraw()
+
+
+func _on_back_draw() -> void:
+	var pc: Vector2 = planet_center()
+	var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.004)
+	MapHud.draw_planet_volume(
+		_back, pc, _r, GameArt.planet_color(planet_id), is_current and not locked, pulse
+	)
+
+
+func _on_fx_draw() -> void:
+	var pc: Vector2 = planet_center()
+	if GameArt.planet_tex(planet_id) == null:
+		GameArt.draw_planet(_fx, planet_id, pc, _r, _tex.modulate)
+	if is_current and not locked:
+		var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.004)
+		MapHud.draw_select_glow(_fx, pc, _r, StyleBTheme.ACCENT, pulse)
+	if locked:
+		MapHud.draw_hex_lock(_fx, pc, 22.0)
+	else:
+		MapHud.draw_star_row(_fx, Vector2(pc.x, pc.y + _r + 16.0), stars, 13.5)

@@ -1,0 +1,134 @@
+{
+  "tech_tree_title": "永久升级（过关慢慢攒）",
+  "branches": [
+    {
+      "id": "firepower",
+      "name": "火力",
+      "desc": "全塔攻击力和攻速",
+      "nodes": [
+        {
+          "tier": 1,
+          "cost": 15,
+          "effect_key": "damage_multiplier",
+          "effect_value": 0.06,
+          "description": "攻击力 +6%"
+        },
+        {
+          "tier": 2,
+          "cost": 30,
+          "effect_key": "attack_speed",
+          "effect_value": 0.06,
+          "description": "攻击速度 +6%"
+        },
+        {
+          "tier": 3,
+          "cost": 50,
+          "effect_key": "damage_multiplier",
+          "effect_value": 0.08,
+          "description": "攻击力 +8%"
+        },
+        {
+          "tier": 4,
+          "cost": 75,
+          "effect_key": "attack_speed",
+          "effect_value": 0.08,
+          "description": "攻击速度 +8%"
+        },
+        {
+          "tier": 5,
+          "cost": 100,
+          "effect_key": "damage_multiplier",
+          "effect_value": 0.10,
+          "description": "攻击力 +10%"
+        }
+      ]
+    },
+    {
+      "id": "engineering",
+      "name": "暴击",
+      "desc": "暴击率和暴击伤害",
+      "nodes": [
+        {
+          "tier": 1,
+          "cost": 15,
+          "effect_key": "crit_rate",
+          "effect_value": 0.05,
+          "description": "暴击率 +5%"
+        },
+        {
+          "tier": 2,
+          "cost": 30,
+          "effect_key": "crit_damage",
+          "effect_value": 0.20,
+          "description": "暴击伤害 +20%"
+        },
+        {
+          "tier": 3,
+          "cost": 50,
+          "effect_key": "crit_rate",
+          "effect_value": 0.05,
+          "description": "暴击率 +5%"
+        },
+        {
+          "tier": 4,
+          "cost": 75,
+          "effect_key": "crit_damage",
+          "effect_value": 0.30,
+          "description": "暴击伤害 +30%"
+        },
+        {
+          "tier": 5,
+          "cost": 100,
+          "effect_key": "crit_rate",
+          "effect_value": 0.06,
+          "description": "暴击率 +6%"
+        }
+      ]
+    },
+    {
+      "id": "tactics",
+      "name": "压制",
+      "desc": "减速和攻击加成",
+      "nodes": [
+        {
+          "tier": 1,
+          "cost": 15,
+          "effect_key": "slow_bonus",
+          "effect_value": 0.06,
+          "description": "减速加成 +6%"
+        },
+        {
+          "tier": 2,
+          "cost": 30,
+          "effect_key": "damage_multiplier",
+          "effect_value": 0.05,
+          "description": "攻击加成 +5%"
+        },
+        {
+          "tier": 3,
+          "cost": 50,
+          "effect_key": "slow_bonus",
+          "effect_value": 0.06,
+          "description": "减速加成 +6%"
+        },
+        {
+          "tier": 4,
+          "cost": 75,
+          "effect_key": "damage_multiplier",
+          "effect_value": 0.07,
+          "description": "攻击加成 +7%"
+        },
+        {
+          "tier": 5,
+          "cost": 100,
+          "effect_key": "slow_bonus",
+          "effect_value": 0.08,
+          "description": "减速加成 +8%"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "defeat": 2
+  }
+}

@@ -1,0 +1,1225 @@
+{
+  "upgrade_cost_ratio": {
+    "to_level_2": 0.22,
+    "to_level_3": 0.38
+  },
+  "towers": [
+    {
+      "id": "gravity",
+      "name": "减速",
+      "build_cost": 110,
+      "hits_flying": true,
+      "range_cells": 1.5,
+      "hp": 100,
+      "defense": 1,
+      "level_1": {
+        "attack": 4.0,
+        "attack_speed": 1.2,
+        "crit_rate": 0.0,
+        "crit_damage": 1.0,
+        "max_targets": 6,
+        "aoe_range_cells": 0.0,
+        "slow_on_hit": 0.3
+      },
+      "branches": {
+        "field": {
+          "name": "大范围",
+          "tip": "更多怪变慢",
+          "level_2": {
+            "attack": 5.0,
+            "attack_speed": 1.2,
+            "crit_rate": 0.0,
+            "crit_damage": 1.0,
+            "max_targets": 8,
+            "aoe_range_cells": 2.0,
+            "slow_on_hit": 0.38,
+            "split_shots": 0,
+            "range_bonus_cells": 0.25,
+            "buff_nearby": 0.0
+          },
+          "level_3": {
+            "attack": 6.0,
+            "attack_speed": 1.4,
+            "crit_rate": 0.0,
+            "crit_damage": 1.0,
+            "max_targets": 10,
+            "aoe_range_cells": 2.5,
+            "slow_on_hit": 0.48,
+            "split_shots": 0,
+            "range_bonus_cells": 0.5,
+            "buff_nearby": 0.0
+          }
+        },
+        "bind": {
+          "name": "定住",
+          "tip": "单个怪变得特别慢",
+          "level_2": {
+            "attack": 10.0,
+            "attack_speed": 0.9,
+            "crit_rate": 0.05,
+            "crit_damage": 1.5,
+            "max_targets": 1,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.55,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0
+          },
+          "level_3": {
+            "attack": 15.0,
+            "attack_speed": 1.1,
+            "crit_rate": 0.08,
+            "crit_damage": 1.8,
+            "max_targets": 2,
+            "aoe_range_cells": 0.5,
+            "slow_on_hit": 0.7,
+            "split_shots": 0,
+            "range_bonus_cells": 0.25,
+            "buff_nearby": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "hammer",
+      "name": "大炮",
+      "build_cost": 155,
+      "hits_flying": false,
+      "range_cells": 2.0,
+      "hp": 120,
+      "defense": 2,
+      "level_1": {
+        "attack": 40.0,
+        "attack_speed": 0.55,
+        "crit_rate": 0.08,
+        "crit_damage": 1.8,
+        "max_targets": 1,
+        "aoe_range_cells": 0.0
+      },
+      "branches": {
+        "siege": {
+          "name": "破甲",
+          "tip": "专打厚皮怪",
+          "level_2": {
+            "attack": 52.0,
+            "attack_speed": 0.6,
+            "crit_rate": 0.1,
+            "crit_damage": 2.0,
+            "max_targets": 1,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0,
+            "armor_pierce": 0.3
+          },
+          "level_3": {
+            "attack": 70.0,
+            "attack_speed": 0.68,
+            "crit_rate": 0.14,
+            "crit_damage": 2.2,
+            "max_targets": 1,
+            "aoe_range_cells": 0.75,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.15,
+            "buff_nearby": 0.0,
+            "armor_pierce": 0.45
+          }
+        },
+        "blast": {
+          "name": "炸开",
+          "tip": "打中会炸一片",
+          "level_2": {
+            "attack": 44.0,
+            "attack_speed": 0.5,
+            "crit_rate": 0.06,
+            "crit_damage": 1.7,
+            "max_targets": 2,
+            "aoe_range_cells": 1.2,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0,
+            "armor_pierce": 0.0
+          },
+          "level_3": {
+            "attack": 58.0,
+            "attack_speed": 0.55,
+            "crit_rate": 0.08,
+            "crit_damage": 1.9,
+            "max_targets": 3,
+            "aoe_range_cells": 1.5,
+            "slow_on_hit": 0.08,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0,
+            "armor_pierce": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "mine",
+      "name": "炸弹",
+      "build_cost": 160,
+      "hits_flying": false,
+      "range_cells": 1.5,
+      "hp": 110,
+      "defense": 0,
+      "level_1": {
+        "attack": 30.0,
+        "attack_speed": 0.55,
+        "crit_rate": 0.05,
+        "crit_damage": 1.8,
+        "max_targets": 6,
+        "aoe_range_cells": 1.3
+      },
+      "branches": {
+        "cluster": {
+          "name": "弹片",
+          "tip": "炸开后再炸小的",
+          "level_2": {
+            "attack": 38.0,
+            "attack_speed": 0.6,
+            "crit_rate": 0.08,
+            "crit_damage": 2.0,
+            "max_targets": 8,
+            "aoe_range_cells": 1.6,
+            "slow_on_hit": 0.0,
+            "split_shots": 3,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0
+          },
+          "level_3": {
+            "attack": 55.0,
+            "attack_speed": 0.65,
+            "crit_rate": 0.1,
+            "crit_damage": 2.2,
+            "max_targets": 10,
+            "aoe_range_cells": 2.0,
+            "slow_on_hit": 0.1,
+            "split_shots": 5,
+            "range_bonus_cells": 0.25,
+            "buff_nearby": 0.0
+          }
+        },
+        "napalm": {
+          "name": "火烧",
+          "tip": "炸完还继续烧",
+          "level_2": {
+            "attack": 34.0,
+            "attack_speed": 0.5,
+            "crit_rate": 0.05,
+            "crit_damage": 1.8,
+            "max_targets": 12,
+            "aoe_range_cells": 2.0,
+            "slow_on_hit": 0.2,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0
+          },
+          "level_3": {
+            "attack": 50.0,
+            "attack_speed": 0.55,
+            "crit_rate": 0.08,
+            "crit_damage": 2.0,
+            "max_targets": 15,
+            "aoe_range_cells": 2.5,
+            "slow_on_hit": 0.3,
+            "split_shots": 0,
+            "range_bonus_cells": 0.25,
+            "buff_nearby": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "prism",
+      "name": "激光",
+      "hits_flying": true,
+      "prefer_flying": true,
+      "build_cost": 100,
+      "range_cells": 1.75,
+      "hp": 90,
+      "defense": 0,
+      "level_1": {
+        "attack": 8.0,
+        "attack_speed": 5.0,
+        "crit_rate": 0.0,
+        "crit_damage": 1.5,
+        "max_targets": 1,
+        "aoe_range_cells": 0.0,
+        "shield_pierce": 0.25
+      },
+      "branches": {
+        "pierce": {
+          "name": "破盾",
+          "tip": "护盾打得更快",
+          "level_2": {
+            "attack": 10.0,
+            "attack_speed": 5.2,
+            "crit_rate": 0.05,
+            "crit_damage": 1.6,
+            "max_targets": 1,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0,
+            "shield_pierce": 0.5
+          },
+          "level_3": {
+            "attack": 14.0,
+            "attack_speed": 5.8,
+            "crit_rate": 0.1,
+            "crit_damage": 1.8,
+            "max_targets": 2,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 2,
+            "range_bonus_cells": 0.25,
+            "buff_nearby": 0.0,
+            "shield_pierce": 0.75
+          }
+        },
+        "overload": {
+          "name": "蓄力",
+          "tip": "打得更疼，但更慢",
+          "level_2": {
+            "attack": 14.0,
+            "attack_speed": 3.8,
+            "crit_rate": 0.15,
+            "crit_damage": 2.0,
+            "max_targets": 1,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0,
+            "shield_pierce": 0.35
+          },
+          "level_3": {
+            "attack": 22.0,
+            "attack_speed": 4.2,
+            "crit_rate": 0.2,
+            "crit_damage": 2.4,
+            "max_targets": 1,
+            "aoe_range_cells": 1.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 3,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0,
+            "shield_pierce": 0.45
+          }
+        }
+      }
+    },
+    {
+      "id": "pulse",
+      "name": "机枪",
+      "build_cost": 80,
+      "hits_flying": true,
+      "prefer_flying": true,
+      "range_cells": 1.5,
+      "hp": 80,
+      "defense": 0,
+      "level_1": {
+        "attack": 10.0,
+        "attack_speed": 4.0,
+        "crit_rate": 0.05,
+        "crit_damage": 1.5,
+        "max_targets": 1,
+        "aoe_range_cells": 0.0
+      },
+      "branches": {
+        "rapid": {
+          "name": "连射",
+          "tip": "打得更快",
+          "level_2": {
+            "attack": 12.0,
+            "attack_speed": 5.5,
+            "crit_rate": 0.08,
+            "crit_damage": 1.5,
+            "max_targets": 1,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0
+          },
+          "level_3": {
+            "attack": 16.0,
+            "attack_speed": 6.5,
+            "crit_rate": 0.12,
+            "crit_damage": 1.8,
+            "max_targets": 2,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 2,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0
+          }
+        },
+        "frost": {
+          "name": "冰冻",
+          "tip": "打一下会变慢",
+          "level_2": {
+            "attack": 11.0,
+            "attack_speed": 4.2,
+            "crit_rate": 0.05,
+            "crit_damage": 1.5,
+            "max_targets": 1,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.28,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0
+          },
+          "level_3": {
+            "attack": 14.0,
+            "attack_speed": 4.8,
+            "crit_rate": 0.08,
+            "crit_damage": 1.6,
+            "max_targets": 1,
+            "aoe_range_cells": 1.0,
+            "slow_on_hit": 0.4,
+            "split_shots": 0,
+            "range_bonus_cells": 0.25,
+            "buff_nearby": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "relay",
+      "name": "助攻",
+      "build_cost": 120,
+      "range_cells": 1.25,
+      "hp": 70,
+      "defense": 0,
+      "level_1": {
+        "attack": 0.0,
+        "attack_speed": 0.0,
+        "crit_rate": 0.0,
+        "crit_damage": 1.0,
+        "max_targets": 0,
+        "aoe_range_cells": 0.0,
+        "buff_nearby": 0.15
+      },
+      "branches": {
+        "damage": {
+          "name": "加伤害",
+          "tip": "旁塔打得更疼",
+          "level_2": {
+            "attack": 0.0,
+            "attack_speed": 0.0,
+            "crit_rate": 0.0,
+            "crit_damage": 1.0,
+            "max_targets": 0,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.22
+          },
+          "level_3": {
+            "attack": 0.0,
+            "attack_speed": 0.0,
+            "crit_rate": 0.0,
+            "crit_damage": 1.0,
+            "max_targets": 0,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.25,
+            "buff_nearby": 0.32
+          }
+        },
+        "range": {
+          "name": "加射程",
+          "tip": "旁塔打得更远",
+          "level_2": {
+            "attack": 0.0,
+            "attack_speed": 0.0,
+            "crit_rate": 0.0,
+            "crit_damage": 1.0,
+            "max_targets": 0,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.5,
+            "buff_nearby": 0.12
+          },
+          "level_3": {
+            "attack": 0.0,
+            "attack_speed": 0.0,
+            "crit_rate": 0.0,
+            "crit_damage": 1.0,
+            "max_targets": 0,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.75,
+            "buff_nearby": 0.18
+          }
+        }
+      }
+    },
+    {
+      "id": "ossuary",
+      "name": "冥骨炮",
+      "build_cost": 140,
+      "hits_flying": true,
+      "range_cells": 2.0,
+      "hp": 110,
+      "defense": 1,
+      "level_1": {
+        "attack": 18.0,
+        "attack_speed": 3.2,
+        "crit_rate": 0.1,
+        "crit_damage": 1.8,
+        "max_targets": 1,
+        "aoe_range_cells": 0.0,
+        "execute_hp_ratio": 0.25
+      },
+      "branches": {
+        "devour": {
+          "name": "噬魂",
+          "tip": "斩杀线更高",
+          "level_2": {
+            "attack": 24.0,
+            "attack_speed": 3.5,
+            "crit_rate": 0.12,
+            "crit_damage": 2.0,
+            "max_targets": 1,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0,
+            "execute_hp_ratio": 0.32
+          },
+          "level_3": {
+            "attack": 32.0,
+            "attack_speed": 3.8,
+            "crit_rate": 0.16,
+            "crit_damage": 2.2,
+            "max_targets": 1,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.15,
+            "buff_nearby": 0.0,
+            "execute_hp_ratio": 0.4
+          }
+        },
+        "spike": {
+          "name": "骨刺",
+          "tip": "暴击穿甲打厚皮",
+          "level_2": {
+            "attack": 28.0,
+            "attack_speed": 2.4,
+            "crit_rate": 0.22,
+            "crit_damage": 2.1,
+            "max_targets": 1,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0,
+            "armor_pierce": 0.35,
+            "execute_hp_ratio": 0.18
+          },
+          "level_3": {
+            "attack": 40.0,
+            "attack_speed": 2.6,
+            "crit_rate": 0.3,
+            "crit_damage": 2.4,
+            "max_targets": 1,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.15,
+            "buff_nearby": 0.0,
+            "armor_pierce": 0.5,
+            "execute_hp_ratio": 0.22
+          }
+        }
+      }
+    },
+    {
+      "id": "arcanist",
+      "name": "星术法师",
+      "build_cost": 150,
+      "hits_flying": true,
+      "prefer_flying": true,
+      "range_cells": 2.0,
+      "hp": 95,
+      "defense": 0,
+      "level_1": {
+        "attack": 12.0,
+        "attack_speed": 3.5,
+        "crit_rate": 0.08,
+        "crit_damage": 1.7,
+        "max_targets": 3,
+        "aoe_range_cells": 0.0,
+        "slow_on_hit": 0.2,
+        "split_shots": 3,
+        "shield_pierce": 0.5
+      },
+      "branches": {
+        "chain": {
+          "name": "星链",
+          "tip": "跳得更多",
+          "level_2": {
+            "attack": 15.0,
+            "attack_speed": 3.6,
+            "crit_rate": 0.1,
+            "crit_damage": 1.8,
+            "max_targets": 5,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.22,
+            "split_shots": 5,
+            "range_bonus_cells": 0.15,
+            "buff_nearby": 0.0,
+            "shield_pierce": 0.6
+          },
+          "level_3": {
+            "attack": 18.0,
+            "attack_speed": 3.8,
+            "crit_rate": 0.12,
+            "crit_damage": 2.0,
+            "max_targets": 6,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.25,
+            "split_shots": 6,
+            "range_bonus_cells": 0.25,
+            "buff_nearby": 0.0,
+            "shield_pierce": 0.75
+          }
+        },
+        "freeze": {
+          "name": "冻结术",
+          "tip": "跳得少，减速很重",
+          "level_2": {
+            "attack": 14.0,
+            "attack_speed": 3.0,
+            "crit_rate": 0.08,
+            "crit_damage": 1.7,
+            "max_targets": 2,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.45,
+            "split_shots": 2,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0,
+            "shield_pierce": 0.4
+          },
+          "level_3": {
+            "attack": 18.0,
+            "attack_speed": 3.2,
+            "crit_rate": 0.1,
+            "crit_damage": 1.9,
+            "max_targets": 3,
+            "aoe_range_cells": 0.5,
+            "slow_on_hit": 0.62,
+            "split_shots": 3,
+            "range_bonus_cells": 0.15,
+            "buff_nearby": 0.0,
+            "shield_pierce": 0.5
+          }
+        }
+      }
+    },
+    {
+      "id": "wyrm",
+      "name": "巢龙息",
+      "build_cost": 180,
+      "hits_flying": true,
+      "range_cells": 2.25,
+      "hp": 130,
+      "defense": 2,
+      "level_1": {
+        "attack": 48.0,
+        "attack_speed": 0.75,
+        "crit_rate": 0.08,
+        "crit_damage": 1.8,
+        "max_targets": 8,
+        "aoe_range_cells": 2.0,
+        "slow_on_hit": 0.12,
+        "cone_angle_deg": 70.0
+      },
+      "branches": {
+        "flame": {
+          "name": "龙焰",
+          "tip": "扇面更宽，烧得更久",
+          "level_2": {
+            "attack": 54.0,
+            "attack_speed": 0.78,
+            "crit_rate": 0.1,
+            "crit_damage": 1.9,
+            "max_targets": 10,
+            "aoe_range_cells": 2.4,
+            "slow_on_hit": 0.22,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0,
+            "cone_angle_deg": 90.0
+          },
+          "level_3": {
+            "attack": 64.0,
+            "attack_speed": 0.82,
+            "crit_rate": 0.12,
+            "crit_damage": 2.1,
+            "max_targets": 12,
+            "aoe_range_cells": 2.8,
+            "slow_on_hit": 0.3,
+            "split_shots": 0,
+            "range_bonus_cells": 0.15,
+            "buff_nearby": 0.0,
+            "cone_angle_deg": 110.0
+          }
+        },
+        "lance": {
+          "name": "龙息贯",
+          "tip": "收成一条直线贯穿",
+          "level_2": {
+            "attack": 62.0,
+            "attack_speed": 0.65,
+            "crit_rate": 0.1,
+            "crit_damage": 2.0,
+            "max_targets": 8,
+            "aoe_range_cells": 3.2,
+            "slow_on_hit": 0.1,
+            "split_shots": 0,
+            "range_bonus_cells": 0.25,
+            "buff_nearby": 0.0,
+            "cone_angle_deg": 28.0
+          },
+          "level_3": {
+            "attack": 80.0,
+            "attack_speed": 0.7,
+            "crit_rate": 0.14,
+            "crit_damage": 2.3,
+            "max_targets": 10,
+            "aoe_range_cells": 4.0,
+            "slow_on_hit": 0.14,
+            "split_shots": 0,
+            "range_bonus_cells": 0.4,
+            "buff_nearby": 0.0,
+            "cone_angle_deg": 24.0
+          }
+        }
+      }
+    },
+    {
+      "id": "lich",
+      "name": "巫魂祭坛",
+      "build_cost": 160,
+      "hits_flying": true,
+      "range_cells": 1.5,
+      "hp": 90,
+      "defense": 0,
+      "level_1": {
+        "attack": 8.0,
+        "attack_speed": 2.0,
+        "crit_rate": 0.05,
+        "crit_damage": 1.6,
+        "max_targets": 1,
+        "aoe_range_cells": 0.0,
+        "buff_nearby": 0.2,
+        "armor_pierce": 0.15
+      },
+      "branches": {
+        "crown": {
+          "name": "加冕",
+          "tip": "邻塔加成拉满",
+          "level_2": {
+            "attack": 6.0,
+            "attack_speed": 1.5,
+            "crit_rate": 0.05,
+            "crit_damage": 1.6,
+            "max_targets": 1,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.28,
+            "armor_pierce": 0.12
+          },
+          "level_3": {
+            "attack": 7.0,
+            "attack_speed": 1.6,
+            "crit_rate": 0.06,
+            "crit_damage": 1.7,
+            "max_targets": 1,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.0,
+            "split_shots": 0,
+            "range_bonus_cells": 0.25,
+            "buff_nearby": 0.35,
+            "armor_pierce": 0.15
+          }
+        },
+        "wither": {
+          "name": "凋零",
+          "tip": "自己打得更疼，破甲",
+          "level_2": {
+            "attack": 14.0,
+            "attack_speed": 2.4,
+            "crit_rate": 0.1,
+            "crit_damage": 1.8,
+            "max_targets": 1,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.08,
+            "split_shots": 0,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.12,
+            "armor_pierce": 0.28
+          },
+          "level_3": {
+            "attack": 20.0,
+            "attack_speed": 2.8,
+            "crit_rate": 0.14,
+            "crit_damage": 2.0,
+            "max_targets": 2,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.12,
+            "split_shots": 0,
+            "range_bonus_cells": 0.15,
+            "buff_nearby": 0.16,
+            "armor_pierce": 0.42
+          }
+        }
+      }
+    }
+  ],
+  "enemies": [
+    {
+      "id": "scout",
+      "name": "小怪",
+      "hp": 32,
+      "attack": 2,
+      "defense": 0,
+      "move_speed": 2.0,
+      "gold_drop": 16,
+      "leak_damage": 1
+    },
+    {
+      "id": "armor",
+      "name": "厚皮怪",
+      "hp": 120,
+      "attack": 5,
+      "defense": 5,
+      "move_speed": 0.95,
+      "gold_drop": 32,
+      "leak_damage": 1
+    },
+    {
+      "id": "splitter",
+      "name": "分裂怪",
+      "hp": 70,
+      "attack": 3,
+      "defense": 1,
+      "move_speed": 1.35,
+      "gold_drop": 20,
+      "leak_damage": 1,
+      "split_count": 2,
+      "split_hp_ratio": 0.3
+    },
+    {
+      "id": "shield",
+      "name": "护盾怪",
+      "hp": 90,
+      "attack": 4,
+      "defense": 2,
+      "move_speed": 1.15,
+      "gold_drop": 26,
+      "leak_damage": 1,
+      "shield_hp": 45.0
+    },
+    {
+      "id": "boss",
+      "name": "大Boss",
+      "hp": 1600,
+      "attack": 12,
+      "defense": 10,
+      "move_speed": 0.75,
+      "gold_drop": 120,
+      "leak_damage": 3,
+      "phases": [
+        {
+          "hp_threshold": 0.7,
+          "summon_id": "scout",
+          "summon_count": 4
+        },
+        {
+          "hp_threshold": 0.35,
+          "shield_hp": 200,
+          "speed_modifier": -0.2
+        },
+        {
+          "hp_threshold": 0.15,
+          "speed_modifier": 0.4,
+          "summon_id": "scout",
+          "summon_count": 6
+        }
+      ]
+    },
+    {
+      "id": "skitter",
+      "name": "疾行虫",
+      "hp": 24,
+      "attack": 2,
+      "defense": 0,
+      "move_speed": 2.45,
+      "gold_drop": 12,
+      "leak_damage": 1
+    },
+    {
+      "id": "bulwark",
+      "name": "重甲兽",
+      "hp": 210,
+      "attack": 6,
+      "defense": 8,
+      "move_speed": 0.68,
+      "gold_drop": 40,
+      "leak_damage": 1
+    },
+    {
+      "id": "hornet",
+      "name": "黄蜂",
+      "hp": 38,
+      "attack": 3,
+      "defense": 0,
+      "move_speed": 2.15,
+      "gold_drop": 18,
+      "leak_damage": 1,
+      "is_flying": true
+    },
+    {
+      "id": "moth",
+      "name": "夜蛾",
+      "hp": 52,
+      "attack": 3,
+      "defense": 0,
+      "move_speed": 1.55,
+      "gold_drop": 20,
+      "leak_damage": 1,
+      "is_flying": true
+    },
+    {
+      "id": "bomber",
+      "name": "轰炸蜂",
+      "hp": 88,
+      "attack": 5,
+      "defense": 2,
+      "move_speed": 1.2,
+      "gold_drop": 28,
+      "leak_damage": 2,
+      "is_flying": true
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "name": "第1关：学转弯",
+      "level_rank": 1,
+      "wave_count": 3,
+      "spawn_port_count": 1,
+      "enemy_avg_level": 1,
+      "hp_scale": 0.9,
+      "energy_start": 220
+    },
+    {
+      "id": 2,
+      "name": "第2关：两路会合",
+      "level_rank": 2,
+      "wave_count": 3,
+      "spawn_port_count": 2,
+      "enemy_avg_level": 1,
+      "hp_scale": 1.658,
+      "energy_start": 208
+    },
+    {
+      "id": 3,
+      "name": "第3关：护盾初现",
+      "level_rank": 3,
+      "wave_count": 3,
+      "spawn_port_count": 2,
+      "enemy_avg_level": 2,
+      "hp_scale": 1.605,
+      "energy_start": 213
+    },
+    {
+      "id": 4,
+      "name": "第4关：分裂潮",
+      "level_rank": 4,
+      "wave_count": 3,
+      "spawn_port_count": 2,
+      "enemy_avg_level": 2,
+      "hp_scale": 1.954,
+      "energy_start": 218
+    },
+    {
+      "id": 5,
+      "name": "第5关：小型Boss",
+      "level_rank": 5,
+      "wave_count": 4,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 3,
+      "hp_scale": 4.038,
+      "energy_start": 230
+    },
+    {
+      "id": 6,
+      "name": "第6关：空袭初现",
+      "level_rank": 6,
+      "wave_count": 4,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 3,
+      "hp_scale": 2.078,
+      "energy_start": 224
+    },
+    {
+      "id": 7,
+      "name": "第7关：三路施压",
+      "level_rank": 7,
+      "wave_count": 4,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 4,
+      "hp_scale": 2.271,
+      "energy_start": 228
+    },
+    {
+      "id": 8,
+      "name": "第8关：装甲洪流",
+      "level_rank": 8,
+      "wave_count": 4,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 4,
+      "hp_scale": 3.667,
+      "energy_start": 232
+    },
+    {
+      "id": 9,
+      "name": "第9关：迷宫冲刺",
+      "level_rank": 9,
+      "wave_count": 5,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 5,
+      "hp_scale": 3.253,
+      "energy_start": 236
+    },
+    {
+      "id": 10,
+      "name": "第10关：中型Boss",
+      "level_rank": 10,
+      "wave_count": 4,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 5,
+      "hp_scale": 4.157,
+      "energy_start": 238
+    },
+    {
+      "id": 11,
+      "name": "第11关：交叉火力",
+      "level_rank": 11,
+      "wave_count": 5,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 6,
+      "hp_scale": 2.498,
+      "energy_start": 244
+    },
+    {
+      "id": 12,
+      "name": "第12关：分裂工厂",
+      "level_rank": 12,
+      "wave_count": 5,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 6,
+      "hp_scale": 2.673,
+      "energy_start": 248
+    },
+    {
+      "id": 13,
+      "name": "第13关：护盾墙",
+      "level_rank": 13,
+      "wave_count": 6,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 7,
+      "hp_scale": 2.461,
+      "energy_start": 252
+    },
+    {
+      "id": 14,
+      "name": "第14关：双空夹击",
+      "level_rank": 14,
+      "wave_count": 6,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 7,
+      "hp_scale": 2.489,
+      "energy_start": 256
+    },
+    {
+      "id": 15,
+      "name": "第15关：精英Boss",
+      "level_rank": 15,
+      "wave_count": 5,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 8,
+      "hp_scale": 3.19,
+      "energy_start": 246
+    },
+    {
+      "id": 16,
+      "name": "第16关：高压三路",
+      "level_rank": 16,
+      "wave_count": 6,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 8,
+      "hp_scale": 2.475,
+      "energy_start": 264
+    },
+    {
+      "id": 17,
+      "name": "第17关：重装编队",
+      "level_rank": 17,
+      "wave_count": 7,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 9,
+      "hp_scale": 2.515,
+      "energy_start": 268
+    },
+    {
+      "id": 18,
+      "name": "第18关：裂变风暴",
+      "level_rank": 18,
+      "wave_count": 7,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 9,
+      "hp_scale": 2.756,
+      "energy_start": 272
+    },
+    {
+      "id": 19,
+      "name": "第19关：重装空袭",
+      "level_rank": 19,
+      "wave_count": 7,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 10,
+      "hp_scale": 2.678,
+      "energy_start": 276
+    },
+    {
+      "id": 20,
+      "name": "第20关：战区Boss",
+      "level_rank": 20,
+      "wave_count": 5,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 10,
+      "hp_scale": 3.227,
+      "energy_start": 254
+    },
+    {
+      "id": 21,
+      "name": "第21关：钢铁洪流",
+      "level_rank": 21,
+      "wave_count": 8,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 11,
+      "hp_scale": 2.363,
+      "energy_start": 284
+    },
+    {
+      "id": 22,
+      "name": "第22关：全谱压制",
+      "level_rank": 22,
+      "wave_count": 8,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 11,
+      "hp_scale": 2.475,
+      "energy_start": 288
+    },
+    {
+      "id": 23,
+      "name": "第23关：极限分流",
+      "level_rank": 23,
+      "wave_count": 8,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 12,
+      "hp_scale": 2.329,
+      "energy_start": 292
+    },
+    {
+      "id": 24,
+      "name": "第24关：绝境冲刺",
+      "level_rank": 24,
+      "wave_count": 8,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 12,
+      "hp_scale": 2.43,
+      "energy_start": 296
+    },
+    {
+      "id": 25,
+      "name": "第25关：灾厄Boss",
+      "level_rank": 25,
+      "wave_count": 5,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 13,
+      "hp_scale": 3.118,
+      "energy_start": 262
+    },
+    {
+      "id": 26,
+      "name": "第26关：炼狱序章",
+      "level_rank": 26,
+      "wave_count": 9,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 13,
+      "hp_scale": 2.001,
+      "energy_start": 304
+    },
+    {
+      "id": 27,
+      "name": "第27关：崩坏航线",
+      "level_rank": 27,
+      "wave_count": 9,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 14,
+      "hp_scale": 1.875,
+      "energy_start": 308
+    },
+    {
+      "id": 28,
+      "name": "第28关：终焉前夜",
+      "level_rank": 28,
+      "wave_count": 9,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 14,
+      "hp_scale": 1.754,
+      "energy_start": 312
+    },
+    {
+      "id": 29,
+      "name": "第29关：总攻预演",
+      "level_rank": 29,
+      "wave_count": 9,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 14,
+      "hp_scale": 1.82,
+      "energy_start": 316
+    },
+    {
+      "id": 30,
+      "name": "第30关：终极Boss",
+      "level_rank": 30,
+      "wave_count": 5,
+      "spawn_port_count": 3,
+      "enemy_avg_level": 14,
+      "hp_scale": 2.531,
+      "energy_start": 270
+    }
+  ]
+}

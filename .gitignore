@@ -1,0 +1,15 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# iOS Xcode export output (regenerate with ./tools/export_ios.sh)
+ios_export/
+
+# macOS / editor
+.DS_Store
+*.swp
+*~
+
+# Local test captures (not needed in repo)
+test_battle_capture.png
+test_battle_capture.png.import

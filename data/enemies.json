@@ -1,0 +1,62 @@
+[
+  {
+    "id": "scout",
+    "name": "小怪",
+    "short_tip": "又快又脆",
+    "description": "跑得快、血少，用机枪清。"
+  },
+  {
+    "id": "armor",
+    "name": "厚皮怪",
+    "short_tip": "血厚走得慢",
+    "description": "血很多，用大炮打。"
+  },
+  {
+    "id": "splitter",
+    "name": "分裂怪",
+    "short_tip": "死后会分俩",
+    "description": "打死会变成两只更弱的小怪。"
+  },
+  {
+    "id": "shield",
+    "name": "护盾怪",
+    "short_tip": "有护盾",
+    "description": "先破护盾，用激光最好。打穿护盾的伤害会溢到血条。"
+  },
+  {
+    "id": "boss",
+    "name": "大Boss",
+    "short_tip": "超厚血，会变招",
+    "description": "血很厚。残血会召小怪、补盾、再加速冲线。漏进终点直接失败，不计星。"
+  },
+  {
+    "id": "skitter",
+    "name": "疾行虫",
+    "short_tip": "超快小怪潮",
+    "description": "比小怪更快更脆，成群出现。"
+  },
+  {
+    "id": "bulwark",
+    "name": "重甲兽",
+    "short_tip": "超厚护甲",
+    "description": "极慢极厚，大炮和破甲塔克制。"
+  },
+  {
+    "id": "hornet",
+    "name": "黄蜂",
+    "short_tip": "飞行单位",
+    "description": "沿空中折线飞向基地，大炮和炸弹打不到。用机枪、激光或减速拦。"
+  },
+  {
+    "id": "moth",
+    "name": "夜蛾",
+    "short_tip": "飞行骚扰",
+    "description": "飞行单位，血比黄蜂稍厚。同样只有对空塔能打到。"
+  },
+  {
+    "id": "bomber",
+    "name": "轰炸蜂",
+    "short_tip": "飞行重击",
+    "description": "飞行单位，漏进基地伤害更高。优先用对空火力截住。"
+  }
+]

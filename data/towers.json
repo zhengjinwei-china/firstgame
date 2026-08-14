@@ -1,0 +1,62 @@
+[
+  {
+    "id": "pulse",
+    "name": "机枪",
+    "short_tip": "打得快，能打飞行",
+    "description": "射速高，适合清小怪和飞行单位。大炮打不到飞的，优先用机枪或激光拦空。"
+  },
+  {
+    "id": "hammer",
+    "name": "大炮",
+    "short_tip": "打地面厚皮",
+    "description": "射速慢、单发伤害高，专门收拾地面厚皮怪。打不到飞行单位。"
+  },
+  {
+    "id": "prism",
+    "name": "激光",
+    "short_tip": "破护盾，能打飞行",
+    "description": "持续激光，专克护盾，也能打飞行。打穿护盾后余伤会进血条。"
+  },
+  {
+    "id": "gravity",
+    "name": "减速",
+    "short_tip": "让怪变慢",
+    "description": "范围内的地面和飞行单位都会变慢。减速科技只加强这座塔。"
+  },
+  {
+    "id": "mine",
+    "name": "炸弹",
+    "short_tip": "炸地面一片",
+    "description": "爆炸伤一片地面怪，扎堆时好用。打不到飞行单位。"
+  },
+  {
+    "id": "relay",
+    "name": "助攻",
+    "short_tip": "给旁塔加油",
+    "description": "自己不怎么打，让旁边的塔更强、射程更远。"
+  },
+  {
+    "id": "ossuary",
+    "name": "冥骨炮",
+    "short_tip": "单体斩杀，空地通吃",
+    "description": "星骸塔。魂火打单体，血量低时斩杀。机枪和大炮的上位。"
+  },
+  {
+    "id": "arcanist",
+    "name": "星术法师",
+    "short_tip": "连锁破盾，顺带减速",
+    "description": "星骸塔。闪电在怪之间跳，破盾比激光狠，命中还会减速。"
+  },
+  {
+    "id": "wyrm",
+    "name": "巢龙息",
+    "short_tip": "扇形灼烧，能打飞行",
+    "description": "星骸塔。龙息扇形轰炸，地面和飞行一起烧。炸弹的上位。"
+  },
+  {
+    "id": "lich",
+    "name": "巫魂祭坛",
+    "short_tip": "邻塔加成，自己也打",
+    "description": "星骸塔。给旁边的塔加油，自己还能打出诅咒弹。助攻的上位。"
+  }
+]

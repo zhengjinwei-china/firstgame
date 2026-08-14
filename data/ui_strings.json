@@ -1,0 +1,25 @@
+{
+  "ui_hints": {
+    "main_menu_subtitle": "建炮塔，挡住一波波敌人。",
+    "level_select_title": "选关卡",
+    "chapter_select_title": "航线选章",
+    "level_locked": "先通关上一关",
+    "battle_hull": "基地血量：漏怪会扣血",
+    "battle_energy": "能量：造塔和升级建筑",
+    "battle_alloy": "合金：升级科技",
+    "battle_wave": "现在第几波",
+    "place_hint": "① 下面选塔  ② 点格子放上去",
+    "codex_title": "图鉴",
+    "victory": "过关！",
+    "defeat": "失败了，再试一次",
+    "defeat_boss": "Boss突破终点，失败了",
+    "star_three": "满船体通关得三星",
+    "nightmare_hint": "噩梦：通关本章后解锁。路径更绕、怪物更多"
+  },
+  "categories": {
+    "tower": "炮塔",
+    "enemy": "敌人",
+    "skill": "随机强化",
+    "tech": "永久升级"
+  }
+}

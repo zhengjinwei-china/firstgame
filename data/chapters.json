@@ -1,0 +1,258 @@
+{
+  "three_star_reward_text": "三星通关：建筑碎片 ×{n}（每关首次）",
+  "nightmare_three_star_reward_text": "噩梦三星：建筑碎片 ×{n}（每关首次）",
+  "chapters": [
+    {
+      "id": 1,
+      "name": "内太阳系",
+      "subtitle": "由烈日走向碎石带",
+		"hero": "earth",
+      "accent": "#FFB347",
+      "hero_anchor": "top_left",
+      "unlock_hint": "",
+      "levels": [
+        {
+          "level_id": 1,
+          "planet": "mercury",
+          "title": "水星 · 焦土近航",
+          "flavor": "烈日炙烤的内侧轨道，金属在白昼里熔化。"
+        },
+        {
+          "level_id": 2,
+          "planet": "venus",
+          "title": "金星 · 毒云要塞",
+          "flavor": "硫酸云层下的高压战场，能见度几乎为零。"
+        },
+        {
+          "level_id": 3,
+          "planet": "earth",
+          "title": "地球 · 蓝色摇篮",
+          "flavor": "家园轨道。这一仗必须守住。"
+        },
+        {
+          "level_id": 4,
+          "planet": "mars",
+          "title": "火星 · 赤红前线",
+          "flavor": "尘暴撕开赤红地表，前线已经没有退路。"
+        },
+        {
+          "level_id": 5,
+          "planet": "asteroid_belt",
+          "title": "小行星带 · 碎石终战",
+          "flavor": "铁镍碎石组成的航道迷宫，本章最后一战。",
+          "boss": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "木星王国",
+      "subtitle": "巨行星的卫星宫廷",
+      "hero": "jupiter",
+      "accent": "#E8B07A",
+      "hero_anchor": "right",
+      "unlock_hint": "通关「内太阳系」解锁",
+      "levels": [
+        {
+          "level_id": 6,
+          "planet": "io",
+          "title": "伊奥 · 硫火熔流",
+          "flavor": "潮汐撕开的火山月，硫磺喷泉直冲轨道。"
+        },
+        {
+          "level_id": 7,
+          "planet": "europa",
+          "title": "欧罗巴 · 冰壳之下",
+          "flavor": "裂冰下藏着暗海。炮塔要打穿这层壳。"
+        },
+        {
+          "level_id": 8,
+          "planet": "ganymede",
+          "title": "加尼美 · 古海残响",
+          "flavor": "太阳系最大的卫星，沟槽地形里埋伏着编队。"
+        },
+        {
+          "level_id": 9,
+          "planet": "callisto",
+          "title": "卡利斯托 · 陨击暗面",
+          "flavor": "最古老的陨击场，黑暗里全是弹坑。"
+        },
+        {
+          "level_id": 10,
+          "planet": "jupiter",
+          "title": "大红斑 · 风暴君王",
+          "flavor": "章节首领。坠入木星风暴眼，没有第二次机会。",
+          "boss": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "土星环域",
+      "subtitle": "碎冰与牧羊卫星",
+      "hero": "saturn",
+      "accent": "#F0D9A0",
+      "hero_anchor": "right",
+      "unlock_hint": "通关「木星王国」解锁",
+      "levels": [
+        {
+          "level_id": 11,
+          "planet": "saturn_ring",
+          "title": "土星环 · 碎冰航道",
+          "flavor": "亿万吨冰粒擦过船体，航道窄到只剩一线。"
+        },
+        {
+          "level_id": 12,
+          "planet": "titan",
+          "title": "泰坦 · 橙雾港湾",
+          "flavor": "氮雾与甲烷湖。雷达在这里几乎瞎掉。"
+        },
+        {
+          "level_id": 13,
+          "planet": "enceladus",
+          "title": "恩克拉 · 冰喷泉",
+          "flavor": "南极喷出的羽流把轨道变成冰晶暴风雪。"
+        },
+        {
+          "level_id": 14,
+          "planet": "iapetus",
+          "title": "土卫八 · 双色暗面",
+          "flavor": "一半亮如雪，一半黑如炭，伏兵藏在分界线上。"
+        },
+        {
+          "level_id": 15,
+          "planet": "saturn",
+          "title": "土星 · 环牧者",
+          "flavor": "章节首领。守住环平面，别让它们冲进缝隙。",
+          "boss": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "天王冰域",
+      "subtitle": "侧卧的冰巨星",
+      "hero": "uranus",
+      "accent": "#7EC8C8",
+      "hero_anchor": "right",
+      "unlock_hint": "通关「土星环域」解锁",
+      "levels": [
+        {
+          "level_id": 16,
+          "planet": "miranda",
+          "title": "米拉达 · 悬崖裂谷",
+          "flavor": "二十公里深的断层，火力必须贴着峭壁走。"
+        },
+        {
+          "level_id": 17,
+          "planet": "ariel",
+          "title": "艾瑞尔 · 冻谷走廊",
+          "flavor": "峡谷像刀刻，敌人会从谷底突然抬升。"
+        },
+        {
+          "level_id": 18,
+          "planet": "umbriel",
+          "title": "乌姆柏 · 暗冰沉默",
+          "flavor": "最暗的天卫。几乎没有反光，全靠听。"
+        },
+        {
+          "level_id": 19,
+          "planet": "titania",
+          "title": "泰坦尼亚 · 裂谷王座",
+          "flavor": "天卫中的巨者，裂缝里藏着整支舰队。"
+        },
+        {
+          "level_id": 20,
+          "planet": "uranus",
+          "title": "天王星 · 侧卧冰王",
+          "flavor": "章节首领。轴倾斜 98 度，昼夜在这里失去意义。",
+          "boss": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "海王深渊",
+      "subtitle": "最远的蓝，最烈的风",
+      "hero": "neptune",
+      "accent": "#3B6FD6",
+      "hero_anchor": "right",
+      "unlock_hint": "通关「天王冰域」解锁",
+      "levels": [
+        {
+          "level_id": 21,
+          "planet": "triton",
+          "title": "海卫一 · 逆行冰月",
+          "flavor": "逆行捕获的卫星，喷氮的冰火山正在苏醒。"
+        },
+        {
+          "level_id": 22,
+          "planet": "proteus",
+          "title": "普罗透斯 · 不规则暗岩",
+          "flavor": "形状本身就是掩体，弹道很难算准。"
+        },
+        {
+          "level_id": 23,
+          "planet": "nereid",
+          "title": "奈瑞德 · 长椭圆流浪",
+          "flavor": "轨道极扁，敌人来的方向每次都不同。"
+        },
+        {
+          "level_id": 24,
+          "planet": "larissa",
+          "title": "拉丽莎 · 内环碎片",
+          "flavor": "贴着海王星内环飞行，间隙只够一座炮塔。"
+        },
+        {
+          "level_id": 25,
+          "planet": "neptune",
+          "title": "海王星 · 暗蓝风暴",
+          "flavor": "章节首领。两千公里时速的风，把光束都吹弯。",
+          "boss": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "柯伊伯终章",
+      "subtitle": "日球层的尽头",
+      "hero": "pluto",
+      "accent": "#C9B8A6",
+      "hero_anchor": "top",
+      "unlock_hint": "通关「海王深渊」解锁",
+      "levels": [
+        {
+          "level_id": 26,
+          "planet": "pluto",
+          "title": "冥王星 · 心形冰原",
+          "flavor": "氮冰之心还在对流。这里已经几乎没有阳光。"
+        },
+        {
+          "level_id": 27,
+          "planet": "charon",
+          "title": "卡戎 · 潮汐暗面",
+          "flavor": "双星锁死。一面永恒对着冥王，一面永恒对着夜。"
+        },
+        {
+          "level_id": 28,
+          "planet": "eris",
+          "title": "阋神星 · 冷晶王座",
+          "flavor": "比冥王更远、更冷，晶体反射着最后的星光。"
+        },
+        {
+          "level_id": 29,
+          "planet": "haumea",
+          "title": "妊神星 · 卵形疾驰",
+          "flavor": "被自转拉成卵形，表面在高速里闪烁。"
+        },
+        {
+          "level_id": 30,
+          "planet": "heliopause",
+          "title": "日球层顶 · 恒星风终战",
+          "flavor": "太阳风与星际介质对撞之处。最终防线。",
+          "boss": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "game_name": "Orbital Line",
+  "game_name_cn": "轨道防线",
+  "hull_hp_start": 10,
+  "hull_hp_max": 10,
+  "energy_start": 180,
+  "alloy_start": 0,
+  "default_kill_energy": 10,
+  "wave_interval_seconds": 8,
+  "sell_refund_rate": 0.6,
+  "max_towers_per_run": 12,
+  "max_enemies_on_screen": 50,
+  "grid_cell_size": 80,
+  "game_speed_options": [
+    1.0,
+    2.0
+  ],
+  "stars": {
+    "two_star_hull": 7,
+    "three_star_hull": 10,
+    "normal_three_star_fragments": 1,
+    "nightmare_three_star_fragments": 2,
+    "normal_alloy": [0, 5, 8, 12],
+    "nightmare_alloy": [0, 6, 10, 16],
+    "repeat_alloy": 1
+  },
+  "nightmare": {
+    "hp_mult": 1.28,
+    "speed_mult": 1.10,
+    "boss_hp_mult": 1.35,
+    "boss_speed_mult": 1.06
+  },
+  "colors": {
+    "bg_deep": "#0B1020",
+    "accent_cyan": "#00E5FF",
+    "accent_orange": "#FF6B35",
+    "hud_text": "#E8F4FF",
+    "grid_valid": "#00E5FF33",
+    "grid_invalid": "#3A4255",
+    "obstacle": "#4B5563"
+  },
+  "iap_products": [
+    {
+      "id": "remove_ads",
+      "type": "non_consumable",
+      "price_hint_cny": 15,
+      "description": "去掉广告"
+    },
+    {
+      "id": "skin_mech_01",
+      "type": "non_consumable",
+      "price_hint_cny": 12,
+      "description": "炮塔皮肤：冷钢"
+    },
+    {
+      "id": "skin_mech_02",
+      "type": "non_consumable",
+      "price_hint_cny": 12,
+      "description": "炮塔皮肤：赤潮"
+    },
+    {
+      "id": "content_pack_1",
+      "type": "non_consumable",
+      "price_hint_cny": 25,
+      "description": "额外内容包"
+    },
+    {
+      "id": "core_doubler",
+      "type": "consumable",
+      "price_hint_cny": 6,
+      "description": "下一关奖励双倍"
+    }
+  ]
+}

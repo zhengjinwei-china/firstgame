@@ -1,0 +1,54 @@
+{
+  "starter_towers": [
+    "pulse",
+    "hammer",
+    "prism"
+  ],
+  "tower_unlocks": [
+    {
+      "tower_id": "gravity",
+      "after_level": 4,
+      "hint": "通关第4关后解锁"
+    },
+    {
+      "tower_id": "mine",
+      "after_level": 7,
+      "hint": "通关第7关后解锁"
+    },
+    {
+      "tower_id": "relay",
+      "after_level": 9,
+      "hint": "通关第9关后解锁"
+    }
+  ],
+  "fragment_shop": [
+    {
+      "tower_id": "ossuary",
+      "cost": 8
+    },
+    {
+      "tower_id": "arcanist",
+      "cost": 12
+    },
+    {
+      "tower_id": "wyrm",
+      "cost": 16
+    },
+    {
+      "tower_id": "lich",
+      "cost": 20
+    }
+  ],
+  "enemy_first_level": {
+    "scout": 1,
+    "skitter": 1,
+    "armor": 2,
+    "shield": 3,
+    "splitter": 4,
+    "hornet": 4,
+    "moth": 7,
+    "bulwark": 8,
+    "bomber": 12,
+    "boss": 5
+  }
+}

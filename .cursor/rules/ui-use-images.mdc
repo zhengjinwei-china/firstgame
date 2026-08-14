@@ -1,0 +1,14 @@
+---
+description: 所有 UI 用贴图实现，禁止用代码画界面外观
+alwaysApply: true
+---
+
+# UI 用图片，不用代码画
+
+后续所有 UI（菜单、HUD、按钮、面板、弹窗、建造栏、血条底、图标）**尽量用 PNG 贴图**，不要用代码绘制外观。
+
+- 用 `assets/ui/` 的图 + `TextureRect` / 九宫格 / `StyleBoxTexture`
+- 不要用 `_draw()`、`draw_rect`/`draw_circle`、代码拼 `StyleBoxFlat`、`PixelIcons`、纯色 `ColorRect` 当界面
+- 脚本只做布局、逻辑、文案；缺图先补 PNG，不要用代码图形凑合
+
+详见项目 `README.md`「UI 以贴图为准」。
