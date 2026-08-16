@@ -17,6 +17,8 @@ var _anim_time: float = 0.0
 var _prep_mode: bool = true
 var _active_path_ids: Array = []
 var _path_lines: Array = []
+var _chevrons: Array[Sprite2D] = []
+var _marker_nodes: Array[Sprite2D] = []
 var _paths_built_for: String = ""
 var _static_floor
 
@@ -28,62 +30,35 @@ class StaticFloor extends Node2D:
 	var cell_size: int = MapLayout.CELL
 	var path_cells: Dictionary = {}
 
-	func _draw() -> void:
-		_draw_battle_bg()
-		_draw_platform_deck()
-		_draw_all_floor_tiles()
-		_draw_soft_grid()
-
-	func _draw_battle_bg() -> void:
-		var tex := GameArt.map_tex("bg_battle")
-		if tex != null:
-			draw_texture_rect(tex, Rect2(Vector2.ZERO, MapLayout.DESIGN_SIZE), false)
-		else:
-			draw_rect(Rect2(Vector2.ZERO, MapLayout.DESIGN_SIZE), Color("#0B1220"))
-		draw_rect(Rect2(0, 0, MapLayout.DESIGN_SIZE.x, grid_origin.y), Color(0.04, 0.07, 0.12, 0.28))
-
-	func _grid_rect() -> Rect2:
-		return Rect2(grid_origin, Vector2(grid_cols * cell_size, grid_rows * cell_size))
-
-	func _draw_platform_deck() -> void:
-		var r := _grid_rect().grow(10.0)
-		draw_rect(r.grow(6.0), Color(0.05, 0.08, 0.12, 0.5))
-		draw_rect(r, Color("#141C2CEE"))
-		draw_rect(r, Color("#2A3F5E66"), false, 2.0)
-
-	func _draw_all_floor_tiles() -> void:
-		var tile := GameArt.map_tex("tile_build")
+	func sync_visuals() -> void:
+		for child in get_children():
+			child.free()
+		var bg := Sprite2D.new()
+		bg.texture = GameArt.map_tex("bg_battle")
+		bg.position = MapLayout.DESIGN_SIZE * 0.5
+		bg.scale = Vector2(MapLayout.DESIGN_SIZE.x / 1024.0, MapLayout.DESIGN_SIZE.y / 1536.0)
+		bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		add_child(bg)
+		var header := Sprite2D.new()
+		header.texture = GameArt.vfx_tex("map_header_dim")
+		header.position = Vector2(MapLayout.DESIGN_SIZE.x * 0.5, grid_origin.y * 0.5)
+		add_child(header)
+		var deck := Sprite2D.new()
+		deck.texture = GameArt.vfx_tex("map_deck")
+		deck.position = grid_origin + Vector2(grid_cols * cell_size, grid_rows * cell_size) * 0.5
+		add_child(deck)
 		for x in grid_cols:
 			for y in grid_rows:
-				var pos := grid_origin + Vector2(x * cell_size, y * cell_size)
-				var rect := Rect2(pos + Vector2(1, 1), Vector2(cell_size - 2, cell_size - 2))
-				var on_path := path_cells.has(MapLayout.cell_key(Vector2i(x, y)))
-				if tile != null:
-					var mod := Color(0.82, 0.8, 0.78, 0.95) if on_path else Color(1, 1, 1, 0.88)
-					draw_texture_rect(tile, rect, false, mod)
-				else:
-					draw_rect(rect, Color("#1A2438CC") if not on_path else Color("#161C28EE"))
-				if on_path:
-					draw_rect(rect.grow(-10.0), Color(0.05, 0.04, 0.03, 0.18))
-
-	func _draw_soft_grid() -> void:
-		var a := 0.05
-		for x in grid_cols + 1:
-			var x0 := grid_origin.x + x * cell_size
-			draw_line(
-				Vector2(x0, grid_origin.y),
-				Vector2(x0, grid_origin.y + grid_rows * cell_size),
-				Color(0.5, 0.7, 0.9, a),
-				1.0,
-			)
-		for y in grid_rows + 1:
-			var y0 := grid_origin.y + y * cell_size
-			draw_line(
-				Vector2(grid_origin.x, y0),
-				Vector2(grid_origin.x + grid_cols * cell_size, y0),
-				Color(0.5, 0.7, 0.9, a),
-				1.0,
-			)
+				var tile := Sprite2D.new()
+				tile.texture = GameArt.map_tex("tile_path" if path_cells.has(MapLayout.cell_key(Vector2i(x, y))) else "tile_build")
+				tile.position = grid_origin + Vector2((x + 0.5) * cell_size, (y + 0.5) * cell_size)
+				tile.scale = Vector2(cell_size / 128.0, cell_size / 128.0)
+				tile.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+				add_child(tile)
+		var grid := Sprite2D.new()
+		grid.texture = GameArt.vfx_tex("map_grid")
+		grid.position = grid_origin + Vector2(grid_cols * cell_size, grid_rows * cell_size) * 0.5
+		add_child(grid)
 
 
 func _ready() -> void:
@@ -120,18 +95,20 @@ func setup(
 	else:
 		_update_line_visibility()
 	_sync_static_floor()
-	queue_redraw()
+	_rebuild_chevrons()
+	_rebuild_markers()
 
 
 func set_prep_mode(enabled: bool) -> void:
 	_prep_mode = enabled
 	_update_line_visibility()
-	queue_redraw()
+	_rebuild_chevrons()
 
 
 func _process(delta: float) -> void:
 	_anim_time += delta
-	queue_redraw()
+	_update_chevrons()
+	_update_markers()
 
 
 func _clear_path_lines() -> void:
@@ -184,6 +161,8 @@ func _make_path_line(line_name: String, pts: PackedVector2Array, width: float, c
 	line.begin_cap_mode = Line2D.LINE_CAP_ROUND
 	line.end_cap_mode = Line2D.LINE_CAP_ROUND
 	line.joint_mode = Line2D.LINE_JOINT_ROUND
+	line.texture = GameArt.map_tex("path_conduit")
+	line.texture_mode = Line2D.LINE_TEXTURE_TILE
 	line.z_index = z
 	# 不用加法混色，避免交汇处越叠越白
 	line.modulate = Color(1, 1, 1, 1)
@@ -218,48 +197,87 @@ func _sync_static_floor() -> void:
 	_static_floor.grid_rows = grid_rows
 	_static_floor.cell_size = cell_size
 	_static_floor.path_cells = _path_cells
-	_static_floor.queue_redraw()
+	_static_floor.sync_visuals()
 
 
-func _draw() -> void:
-	_draw_path_chevrons()
-	_draw_markers()
-
-
-func _draw_path_chevrons() -> void:
+func _rebuild_chevrons() -> void:
+	for node in _chevrons:
+		if is_instance_valid(node):
+			node.free()
+	_chevrons.clear()
 	for path_id in ["A", "B", "C"]:
 		if not _path_defs.has(path_id):
-			continue
-		if not _active_path_ids.has(path_id) and not _prep_mode:
 			continue
 		var points := _get_path_points(path_id)
 		if points.size() < 2:
 			continue
-		var active: bool = _active_path_ids.has(path_id)
-		_draw_flow_chevrons(points, 0.14 if active else 0.06)
+		var total := 0.0
+		var seg_lens: Array = []
+		for i in range(points.size() - 1):
+			var d := points[i].distance_to(points[i + 1])
+			seg_lens.append(d)
+			total += d
+		if total <= 0.0:
+			continue
+		var spacing := 64.0
+		var dist := 0.0
+		while dist < total:
+			var pos := _point_at_distance(points, seg_lens, dist)
+			var dir := _dir_at_distance(points, seg_lens, dist)
+			var chevron := Sprite2D.new()
+			chevron.texture = GameArt.vfx_tex("chevron")
+			chevron.position = pos
+			chevron.rotation = dir.angle()
+			chevron.z_index = 3
+			chevron.set_meta("path_id", path_id)
+			add_child(chevron)
+			_chevrons.append(chevron)
+			dist += spacing
 
 
-func _draw_flow_chevrons(points: PackedVector2Array, alpha: float) -> void:
-	var total := 0.0
-	var seg_lens: Array = []
-	for i in range(points.size() - 1):
-		var d := points[i].distance_to(points[i + 1])
-		seg_lens.append(d)
-		total += d
-	if total <= 0.0:
-		return
-	var spacing := 48.0
-	var head := fmod(_anim_time * 40.0, spacing)
-	var dist := head
-	while dist < total:
-		var pos := _point_at_distance(points, seg_lens, dist)
-		var dir := _dir_at_distance(points, seg_lens, dist)
-		var n := Vector2(-dir.y, dir.x)
-		var tip := pos + dir * 5.0
-		var a := pos - dir * 3.5 + n * 3.5
-		var b := pos - dir * 3.5 - n * 3.5
-		draw_colored_polygon(PackedVector2Array([tip, a, b]), Color(1.0, 0.94, 0.7, alpha))
-		dist += spacing
+func _update_chevrons() -> void:
+	for chevron in _chevrons:
+		if not is_instance_valid(chevron):
+			continue
+		var path_id := str(chevron.get_meta("path_id", ""))
+		var active := _active_path_ids.has(path_id)
+		chevron.modulate = Color(1, 1, 1, 0.34 if active else (0.12 if _prep_mode else 0.0))
+
+
+func _rebuild_markers() -> void:
+	for node in _marker_nodes:
+		if is_instance_valid(node):
+			node.free()
+	_marker_nodes.clear()
+	if _base_pos != Vector2.ZERO:
+		var base := Sprite2D.new()
+		base.texture = GameArt.map_tex("marker_base")
+		base.position = _base_pos
+		base.z_index = 4
+		base.set_meta("marker_kind", "base")
+		add_child(base)
+		_marker_nodes.append(base)
+	for sp in _spawns:
+		var spawn := Sprite2D.new()
+		spawn.texture = GameArt.map_tex("marker_spawn")
+		spawn.position = sp.get("pos", Vector2.ZERO)
+		spawn.z_index = 4
+		spawn.set_meta("marker_kind", "spawn")
+		spawn.set_meta("path_id", str(sp.get("id", "?")))
+		spawn.set_meta("active", bool(sp.get("active", true)))
+		add_child(spawn)
+		_marker_nodes.append(spawn)
+
+
+func _update_markers() -> void:
+	for marker in _marker_nodes:
+		if not is_instance_valid(marker):
+			continue
+		var kind := str(marker.get_meta("marker_kind", ""))
+		var pulse := 0.92 + 0.08 * sin(_anim_time * (4.0 if kind == "base" else 5.0))
+		marker.scale = Vector2.ONE * pulse * (0.16 if kind == "base" else 0.14)
+		if kind == "spawn":
+			marker.modulate = Color(1, 1, 1, 1.0 if bool(marker.get_meta("active", true)) else 0.5)
 
 
 func _point_at_distance(points: PackedVector2Array, seg_lens: Array, dist: float) -> Vector2:
@@ -283,16 +301,3 @@ func _dir_at_distance(points: PackedVector2Array, seg_lens: Array, dist: float) 
 		acc += seg
 	var last := points[points.size() - 1] - points[points.size() - 2]
 	return last.normalized() if last.length_squared() > 0.0001 else Vector2.DOWN
-
-
-func _draw_markers() -> void:
-	if _base_pos != Vector2.ZERO:
-		var pulse := 0.92 + 0.08 * sin(_anim_time * 4.0)
-		GameArt.draw_base(self, _base_pos, pulse)
-	for sp in _spawns:
-		var pos: Vector2 = sp.get("pos", Vector2.ZERO)
-		var pid: String = sp.get("id", "?")
-		var active: bool = sp.get("active", true)
-		var alpha := 1.0 if active else 0.5
-		var pulse := 0.92 + 0.08 * sin(_anim_time * 5.0 + float(pid.unicode_at(0)))
-		GameArt.draw_spawn(self, pos, pid, alpha, pulse)

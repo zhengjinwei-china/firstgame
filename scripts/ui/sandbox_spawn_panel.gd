@@ -5,7 +5,7 @@ extends Control
 signal spawn_requested(enemy_id: String)
 signal scatter_requested
 
-var _overlay: ColorRect
+var _overlay: TextureRect
 var _popup: PanelContainer
 var _list: VBoxContainer
 var _first_btn: Button
@@ -22,9 +22,11 @@ func _ready() -> void:
 
 
 func _build_ui() -> void:
-	_overlay = ColorRect.new()
+	_overlay = TextureRect.new()
 	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_overlay.color = Color(0, 0, 0, 0.45)
+	_overlay.texture = GameArt.tex("res://assets/ui/overlays/dim_42.png")
+	_overlay.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_overlay.stretch_mode = TextureRect.STRETCH_SCALE
 	_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	_overlay.gui_input.connect(_on_overlay_input)
 	add_child(_overlay)
@@ -120,13 +122,13 @@ func _make_enemy_button(enemy_id: String, enemy_name: String) -> Control:
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_theme_constant_override("separation", 8)
 
-	var icon := Control.new()
+	var icon := TextureRect.new()
 	icon.custom_minimum_size = Vector2(36, 36)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	icon.draw.connect(func():
-		GameArt.draw_enemy(icon, enemy_id, icon.size * 0.5, Color.WHITE, 32.0)
-	)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture = GameArt.enemy_tex(enemy_id)
 	row.add_child(icon)
 
 	var btn := Button.new()

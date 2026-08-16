@@ -17,9 +17,11 @@ func setup(info: Dictionary) -> void:
 
 
 func _build() -> void:
-	var dim := ColorRect.new()
+	var dim := TextureRect.new()
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0, 0, 0, 0.72)
+	dim.texture = GameArt.tex("res://assets/ui/overlays/dim_72.png")
+	dim.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	dim.stretch_mode = TextureRect.STRETCH_SCALE
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(dim)
 

@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://blhd40cstntl4"]
+[gd_scene load_steps=4 format=3 uid="uid://blhd40cstntl4"]
 
 [ext_resource type="Script" uid="uid://bm21ydmyic5qt" path="res://scripts/main_menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/bg_main.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/overlays/rule_cyan.png" id="3"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -11,13 +13,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.043, 0.071, 0.125, 1)
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Safe" type="MarginContainer" parent="."]
 unique_name_in_owner = true
@@ -55,23 +59,29 @@ layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="L" type="ColorRect" parent="Safe/Layout/Header/Rule"]
+[node name="L" type="TextureRect" parent="Safe/Layout/Header/Rule"]
 custom_minimum_size = Vector2(80, 2)
 layout_mode = 2
 size_flags_horizontal = 3
-color = Color(0, 0.898, 1, 0.85)
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 0
 
-[node name="Hex" type="ColorRect" parent="Safe/Layout/Header/Rule"]
+[node name="Hex" type="TextureRect" parent="Safe/Layout/Header/Rule"]
 custom_minimum_size = Vector2(8, 8)
 layout_mode = 2
 size_flags_vertical = 4
-color = Color(0, 0.898, 1, 1)
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 0
 
-[node name="R" type="ColorRect" parent="Safe/Layout/Header/Rule"]
+[node name="R" type="TextureRect" parent="Safe/Layout/Header/Rule"]
 custom_minimum_size = Vector2(80, 2)
 layout_mode = 2
 size_flags_horizontal = 3
-color = Color(0, 0.898, 1, 0.85)
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 0
 
 [node name="SubtitleLabel" type="Label" parent="Safe/Layout/Header"]
 unique_name_in_owner = true

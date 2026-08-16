@@ -53,25 +53,15 @@ func _add_section(title: String, entries: Array) -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 10)
 		wrap.add_child(row)
-		var icon := Control.new()
+		var icon := TextureRect.new()
 		icon.custom_minimum_size = Vector2(56, 56)
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		var eid: String = str(e.get("id", ""))
 		var kind: String = str(e.get("kind", ""))
 		var unlocked: bool = bool(e.get("unlocked", true))
-		icon.draw.connect(func():
-			icon.draw_rect(Rect2(Vector2.ZERO, icon.size), Color("#0B1220"))
-			if kind == "tower":
-				if unlocked:
-					GameArt.draw_tower(icon, eid, icon.size * 0.5, 50.0)
-				else:
-					GameArt.draw_tower_silhouette(icon, eid, icon.size * 0.5, 50.0)
-			elif kind == "enemy":
-				if unlocked:
-					GameArt.draw_enemy(icon, eid, icon.size * 0.5, Color.WHITE, 44.0)
-				else:
-					GameArt.draw_enemy_silhouette(icon, eid, icon.size * 0.5, 44.0)
-		)
+		icon.texture = GameArt.tower_preview_tex(eid, unlocked) if kind == "tower" else GameArt.enemy_silhouette_tex(eid) if not unlocked else GameArt.enemy_tex(eid)
 		var v := VBoxContainer.new()
 		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var t := Label.new()
@@ -88,7 +78,6 @@ func _add_section(title: String, entries: Array) -> void:
 			row.add_child(icon)
 		row.add_child(v)
 		content.add_child(box)
-		icon.queue_redraw()
 		if kind == "tower" or kind == "enemy":
 			box.gui_input.connect(func(ev: InputEvent):
 				if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:

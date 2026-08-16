@@ -57,10 +57,12 @@ func _build() -> void:
 
 	var safe := UiChrome.safe_insets()
 
-	var bot_fade := ColorRect.new()
+	var bot_fade := TextureRect.new()
 	bot_fade.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	bot_fade.offset_top = -200.0
-	bot_fade.color = Color(0.01, 0.03, 0.07, 0.7)
+	bot_fade.texture = GameArt.tex("res://assets/ui/overlays/dim_42.png")
+	bot_fade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bot_fade.stretch_mode = TextureRect.STRETCH_SCALE
 	bot_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bot_fade)
 
@@ -70,10 +72,13 @@ func _build() -> void:
 	_map.offset_bottom = -176.0
 	_map.clip_contents = true
 	add_child(_map)
-	_path = Control.new()
+	_path = Line2D.new()
 	_path.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_path.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_path.draw.connect(_on_path_draw)
+	_path.width = 18.0
+	_path.texture = GameArt.map_tex("path_neon")
+	_path.texture_mode = Line2D.LINE_TEXTURE_TILE
+	_path.default_color = Color(0.2, 0.9, 1.0, 0.82)
 	_map.add_child(_path)
 
 	var top := PanelContainer.new()
@@ -233,15 +238,7 @@ func _layout_nodes() -> void:
 		node.position = Vector2(x, y) - pc
 		pts.append(node.position + node.planet_center())
 	_path.set_meta("pts", pts)
-	_path.queue_redraw()
-
-
-func _on_path_draw() -> void:
-	var pts: Variant = _path.get_meta("pts", PackedVector2Array())
-	if typeof(pts) != TYPE_PACKED_VECTOR2_ARRAY:
-		return
-	var arr: PackedVector2Array = pts
-	MapHud.draw_glow_path(_path, arr, StyleBTheme.ACCENT)
+	_path.points = pts
 
 
 func _default_level_id() -> int:
@@ -349,9 +346,11 @@ func _show_difficulty_picker(level_id: int) -> void:
 	_picker = CanvasLayer.new()
 	_picker.layer = 60
 	add_child(_picker)
-	var dim := ColorRect.new()
+	var dim := TextureRect.new()
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0, 0, 0, 0.72)
+	dim.texture = GameArt.tex("res://assets/ui/overlays/dim_72.png")
+	dim.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	dim.stretch_mode = TextureRect.STRETCH_SCALE
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	dim.gui_input.connect(func(ev: InputEvent) -> void:
 		if Time.get_ticks_msec() < _picker_ignore_touch_until_ms:

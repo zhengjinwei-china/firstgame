@@ -1,7 +1,7 @@
 class_name GameArt
 extends RefCounted
 
-## Style B 扁平矢量素材加载与绘制（缺图时回退 PixelIcons）
+## Style B PNG asset loading and texture composition.
 
 static var _cache: Dictionary = {}
 static var _missing: Dictionary = {}
@@ -102,14 +102,11 @@ static func enemy_silhouette_tex(enemy_id: String) -> Texture2D:
 	return tex("res://assets/enemies/%s_silhouette.png" % enemy_id)
 
 
-## 未解锁：剪影贴图（缺图时回退为黑色色块）
+## 未解锁：剪影贴图
 static func draw_tower_silhouette(canvas: CanvasItem, tower_id: String, center: Vector2 = Vector2.ZERO, size: float = 56.0) -> void:
 	var t := tower_silhouette_tex(tower_id)
 	if t != null:
 		draw_texture_centered(canvas, t, center, Vector2(size, size))
-		return
-	draw_tower(canvas, tower_id, center, size, Color(0.08, 0.1, 0.14, 1))
-	canvas.draw_arc(center, size * 0.38, 0, TAU, 24, Color(0, 0.9, 1, 0.45), 1.5)
 
 
 static func draw_enemy_silhouette(canvas: CanvasItem, enemy_id: String, center: Vector2 = Vector2.ZERO, size: float = 40.0) -> void:
@@ -119,9 +116,6 @@ static func draw_enemy_silhouette(canvas: CanvasItem, enemy_id: String, center: 
 		if enemy_id == "boss":
 			s = size * 1.55
 		draw_texture_centered(canvas, t, center, Vector2(s, s))
-		return
-	draw_enemy(canvas, enemy_id, center, Color(0.08, 0.1, 0.14, 1), size)
-	canvas.draw_arc(center, size * 0.42, 0, TAU, 24, Color(0, 0.9, 1, 0.45), 1.5)
 
 
 ## 角色塔（星骸）头部含完整立绘，不能跟瞄准一起转；只有炮塔枪管转。
@@ -151,10 +145,6 @@ static func draw_tower_layered(
 		var legacy := tower_tex(tower_id)
 		if legacy != null:
 			draw_texture_centered(canvas, legacy, center, Vector2(size, size), mod)
-		else:
-			PixelIcons.draw_tower(canvas, tower_id, center)
-			if mod.r + mod.g + mod.b < 0.1:
-				canvas.draw_circle(center, size * 0.35, Color(0, 0, 0, 0.85))
 		return
 	# 底座：始终不转
 	if pad != null:
@@ -182,7 +172,6 @@ static func draw_enemy(canvas: CanvasItem, enemy_id: String, center: Vector2 = V
 			s = size * 1.55
 		draw_texture_centered(canvas, t, center, Vector2(s, s), mod)
 		return
-	PixelIcons.draw_enemy(canvas, enemy_id, center, mod)
 
 
 static func draw_spawn(canvas: CanvasItem, center: Vector2, path_id: String = "", alpha: float = 1.0, pulse: float = 1.0) -> void:
@@ -190,18 +179,7 @@ static func draw_spawn(canvas: CanvasItem, center: Vector2, path_id: String = ""
 	if t != null:
 		var s := 70.0 * pulse
 		draw_texture_centered(canvas, t, center, Vector2(s, s), Color(1, 1, 1, alpha))
-		if path_id != "":
-			canvas.draw_string(
-				ThemeDB.fallback_font,
-				center + Vector2(-36, 34),
-				path_id,
-				HORIZONTAL_ALIGNMENT_CENTER,
-				72,
-				14,
-				Color(0.7, 1.0, 0.75, alpha * 0.85),
-			)
 		return
-	PixelIcons.draw_spawn_portal(canvas, center, path_id, alpha, pulse)
 
 
 static func draw_base(canvas: CanvasItem, center: Vector2, pulse: float = 1.0) -> void:
@@ -210,7 +188,6 @@ static func draw_base(canvas: CanvasItem, center: Vector2, pulse: float = 1.0) -
 		var s := 82.0 * pulse
 		draw_texture_centered(canvas, t, center, Vector2(s, s))
 		return
-	PixelIcons.draw_base_core(canvas, center, pulse)
 
 
 static func draw_tower_with_branch(canvas: CanvasItem, tower_id: String, branch_id: String, center: Vector2 = Vector2.ZERO, size: float = 64.0) -> void:
@@ -218,7 +195,6 @@ static func draw_tower_with_branch(canvas: CanvasItem, tower_id: String, branch_
 	if branch_id != "":
 		var c := PixelIcons.get_branch_color(branch_id)
 		tint = Color.WHITE.lerp(c, 0.28)
-		canvas.draw_circle(center, size * 0.42, Color(c.r, c.g, c.b, 0.18))
 	draw_tower_layered(canvas, tower_id, center, size, 0.0, false, tint, 2, branch_id)
 	if branch_id != "":
 		PixelIcons.draw_branch_badge(canvas, branch_id, center + Vector2(size * 0.28, -size * 0.28))
@@ -332,8 +308,3 @@ static func draw_planet(canvas: CanvasItem, planet_id: String, center: Vector2, 
 	var t := planet_tex(planet_id)
 	if t != null:
 		draw_texture_centered(canvas, t, center, Vector2(radius * 2.0, radius * 2.0), mod)
-		return
-	var col := planet_color(planet_id)
-	canvas.draw_circle(center, radius, Color(col.r, col.g, col.b, mod.a))
-	canvas.draw_circle(center + Vector2(-radius * 0.28, -radius * 0.28), radius * 0.32, Color(1, 1, 1, 0.16 * mod.a))
-	canvas.draw_arc(center, radius, 0.0, TAU, 40, Color(col.r, col.g, col.b, 0.45 * mod.a), 2.0, true)

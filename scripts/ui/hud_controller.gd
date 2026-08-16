@@ -172,6 +172,8 @@ func _on_speed_pressed() -> void:
 	if battle_state == null:
 		return
 	battle_state.game_speed = 2.0 if battle_state.game_speed <= 1.0 else 1.0
+	# Timers, movement, attack cooldowns and effects all use the same engine clock.
+	# WaveManager deliberately does not divide timer durations a second time.
 	Engine.time_scale = battle_state.game_speed
 	speed_btn.text = "%.0fx" % battle_state.game_speed
 

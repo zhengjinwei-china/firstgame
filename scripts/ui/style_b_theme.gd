@@ -31,71 +31,34 @@ static func apply_to(root: Control) -> void:
 	_ensure_bg(root)
 
 
-static func make_panel_style(bg: Color = BG_PANEL, border: Color = ACCENT, radius: int = 6) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = bg
-	s.border_color = border
-	s.set_border_width_all(2)
-	s.set_corner_radius_all(radius)
-	s.shadow_color = Color(border.r, border.g, border.b, 0.22)
-	s.shadow_size = 6
-	s.shadow_offset = Vector2(0, 2)
-	s.content_margin_left = 16
-	s.content_margin_right = 16
-	s.content_margin_top = 14
-	s.content_margin_bottom = 14
-	s.anti_aliasing = true
-	return s
+static func make_panel_style(_bg: Color = BG_PANEL, _border: Color = ACCENT, _radius: int = 6) -> StyleBox:
+	var s := _frame_style("panel_9slice", 22, 14)
+	return s if s != null else StyleBoxEmpty.new()
 
 
-static func make_button_style(bg: Color, border: Color = ACCENT_SOFT, radius: int = 6) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = bg
-	s.border_color = border
-	s.set_border_width_all(2)
-	s.set_corner_radius_all(radius)
-	s.shadow_color = Color(border.r, border.g, border.b, 0.28)
-	s.shadow_size = 5
-	s.shadow_offset = Vector2(0, 2)
-	s.content_margin_left = 20
-	s.content_margin_right = 20
-	s.content_margin_top = 14
-	s.content_margin_bottom = 14
-	s.anti_aliasing = true
-	return s
+static func make_button_style(_bg: Color, _border: Color = ACCENT_SOFT, _radius: int = 6) -> StyleBox:
+	var s := _frame_style("button_secondary_9slice", 18, 12)
+	return s if s != null else StyleBoxEmpty.new()
 
 
-static func make_chip_style(accent: Color) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = Color("#0E1628E6")
-	s.border_color = accent
-	s.border_width_left = 4
-	s.border_width_top = 1
-	s.border_width_right = 1
-	s.border_width_bottom = 1
-	s.set_corner_radius_all(6)
-	s.shadow_color = Color(accent.r, accent.g, accent.b, 0.18)
-	s.shadow_size = 4
-	s.content_margin_left = 10
-	s.content_margin_right = 10
-	s.content_margin_top = 6
-	s.content_margin_bottom = 6
-	return s
+static func make_chip_style(_accent: Color) -> StyleBox:
+	var s := _frame_style("hud_chip_9slice", 10, 8)
+	return s if s != null else StyleBoxEmpty.new()
 
 
 static func panel_style() -> StyleBox:
 	var tex := _frame_style("panel_9slice", 22, 16)
-	return tex if tex else make_panel_style(BG_PANEL, ACCENT, 6)
+	return tex if tex else StyleBoxEmpty.new()
 
 
 static func modal_style() -> StyleBox:
 	var tex := _frame_style("modal_9slice", 26, 18)
-	return tex if tex else make_panel_style(Color("#121A2CF5"), ACCENT, 8)
+	return tex if tex else StyleBoxEmpty.new()
 
 
 static func hud_chip_style() -> StyleBox:
 	var tex := _frame_style("hud_chip_9slice", 10, 8)
-	return tex if tex else make_chip_style(ACCENT)
+	return tex if tex else StyleBoxEmpty.new()
 
 
 static func make_texture_style(_tex_name: String, _margin: int = 14, content: int = 12) -> StyleBox:
@@ -119,12 +82,13 @@ static func style_modal(panel: Control) -> void:
 
 ## 2×2 格升级弹窗：不能用 512 九宫格（48px 边会把 160 框撑变形）
 static func compact_inspect_style() -> StyleBox:
-	var s := make_panel_style(Color("#121A2CF5"), ACCENT, 8)
+	var s := _frame_style("panel_9slice", 22, 5)
+	if s == null:
+		return StyleBoxEmpty.new()
 	s.content_margin_left = 6
 	s.content_margin_right = 6
 	s.content_margin_top = 5
 	s.content_margin_bottom = 5
-	s.shadow_size = 8
 	return s
 
 
@@ -141,7 +105,6 @@ static func style_compact_button(btn: Button, accent: Color = ACCENT) -> void:
 	n.content_margin_right = 4
 	n.content_margin_top = 4
 	n.content_margin_bottom = 4
-	n.shadow_size = 2
 	var h := make_button_style(BTN_HOVER, accent, 6)
 	h.content_margin_left = 4
 	h.content_margin_right = 4
@@ -242,41 +205,22 @@ static func style_secondary_button(btn: Button) -> void:
 
 static func style_ghost_button(btn: Button) -> void:
 	btn.clip_text = false
-	var s := StyleBoxFlat.new()
-	s.bg_color = Color(0.05, 0.08, 0.14, 0.55)
-	s.border_color = ACCENT_SOFT
-	s.set_border_width_all(1)
-	s.set_corner_radius_all(6)
-	s.content_margin_left = 14
-	s.content_margin_right = 14
-	s.content_margin_top = 10
-	s.content_margin_bottom = 10
-	btn.add_theme_stylebox_override("normal", s)
-	var h := s.duplicate() as StyleBoxFlat
-	h.border_color = ACCENT
-	h.bg_color = Color(0.08, 0.16, 0.24, 0.8)
-	btn.add_theme_stylebox_override("hover", h)
-	btn.add_theme_stylebox_override("pressed", h)
+	var s := _frame_style("button_secondary_9slice", 18, 10)
+	var h := _frame_style("button_secondary_hover_9slice", 18, 10)
+	if s != null:
+		btn.add_theme_stylebox_override("normal", s)
+		btn.add_theme_stylebox_override("hover", h if h != null else s)
+		btn.add_theme_stylebox_override("pressed", h if h != null else s)
 	btn.add_theme_font_override("font", _ui_font())
 	btn.add_theme_color_override("font_color", TEXT)
 	btn.add_theme_color_override("font_hover_color", Color.WHITE)
 
 
 static func style_progress(bar: ProgressBar, fill: Color = ACCENT) -> void:
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color("#0B1220")
-	bg.border_color = Color(fill.r, fill.g, fill.b, 0.35)
-	bg.set_border_width_all(1)
-	bg.set_corner_radius_all(4)
-	bg.content_margin_left = 2
-	bg.content_margin_right = 2
-	bg.content_margin_top = 2
-	bg.content_margin_bottom = 2
-	var fg := StyleBoxFlat.new()
-	fg.bg_color = fill
-	fg.set_corner_radius_all(3)
-	fg.shadow_color = Color(fill.r, fill.g, fill.b, 0.45)
-	fg.shadow_size = 3
+	var bg := _frame_style("bar_track_9slice", 8, 2)
+	var fg := _frame_style("bar_fill_green_9slice" if fill.g >= fill.r else "bar_fill_orange_9slice", 8, 2)
+	if bg == null or fg == null:
+		return
 	bar.add_theme_stylebox_override("background", bg)
 	bar.add_theme_stylebox_override("fill", fg)
 	bar.show_percentage = false
@@ -320,13 +264,6 @@ static func _ensure_bg(root: Control) -> void:
 		return
 	var tex := GameArt.ui_tex("bg_main") if Engine.get_main_loop() != null else null
 	if tex == null:
-		var cr := ColorRect.new()
-		cr.name = "StyleBBackground"
-		cr.set_anchors_preset(Control.PRESET_FULL_RECT)
-		cr.color = BG_DEEP
-		cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		root.add_child(cr)
-		root.move_child(cr, 0)
 		return
 	var tr := TextureRect.new()
 	tr.name = "StyleBBackground"
@@ -338,10 +275,12 @@ static func _ensure_bg(root: Control) -> void:
 	tr.modulate = Color(0.78, 0.82, 0.92, 1)
 	root.add_child(tr)
 	root.move_child(tr, 0)
-	var dim := ColorRect.new()
+	var dim := TextureRect.new()
 	dim.name = "StyleBDim"
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0.03, 0.05, 0.1, 0.42)
+	dim.texture = GameArt.tex("res://assets/ui/overlays/dim_42.png")
+	dim.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	dim.stretch_mode = TextureRect.STRETCH_SCALE
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(dim)
 	root.move_child(dim, 1)

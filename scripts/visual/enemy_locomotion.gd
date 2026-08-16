@@ -307,12 +307,3 @@ static func body_origin(k: String, phase: float, height: float, is_flying: bool)
 
 static func body_rotation(facing: float, roll: float) -> float:
 	return facing - SPRITE_FORWARD + roll
-
-
-static func draw_shadow(c: CanvasItem, is_flying: bool, size: float, height: float) -> void:
-	var y := (12.0 if is_flying else 9.0) + height * 2.2
-	var r := size * (0.16 if is_flying else 0.20)
-	r *= 1.12 - height * 0.18
-	var a := 0.14 if is_flying else 0.26 - height * 0.08
-	c.draw_circle(Vector2(0, y), r, Color(0, 0, 0, a))
-	c.draw_circle(Vector2(0, y), r * 0.55, Color(0, 0, 0, a * 0.7))

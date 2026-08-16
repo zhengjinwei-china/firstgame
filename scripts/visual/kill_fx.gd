@@ -76,25 +76,23 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var t := clampf(_life / _max_life, 0.0, 1.0)
-	var ring := (1.0 - t) * 34.0 + 8.0
-	draw_circle(Vector2.ZERO, ring * 0.55, Color(_color, t * 0.28))
-	draw_arc(Vector2.ZERO, ring, 0, TAU, 36, Color(_color, t * 0.9), 3.0)
-	draw_arc(Vector2.ZERO, ring * 0.7, 0, TAU, 28, Color(1, 1, 1, t * 0.55), 1.6)
+	var ring := (1.0 - t) * 70.0 + 24.0
+	var ring_tex := GameArt.vfx_tex("kill")
+	if ring_tex != null:
+		GameArt.draw_texture_centered(self, ring_tex, Vector2.ZERO, Vector2(ring, ring), Color(_color, t))
 	for s in _shards:
 		var p: Vector2 = s["p"]
 		var rot: float = s["rot"]
 		var w: float = s["w"]
 		var h: float = s["h"]
-		var cs := cos(rot)
-		var sn := sin(rot)
-		var hx := Vector2(cs, sn) * w * 0.5
-		var hy := Vector2(-sn, cs) * h * 0.5
-		draw_colored_polygon(
-			PackedVector2Array([p + hx + hy, p + hx - hy, p - hx - hy, p - hx + hy]),
-			Color(_color.darkened(0.25), t * 0.9),
-		)
+		var shard := GameArt.vfx_tex("particle")
+		if shard != null:
+			draw_set_transform(p, rot, Vector2.ONE)
+			GameArt.draw_texture_centered(self, shard, Vector2.ZERO, Vector2(w, h), Color(_color, t * 0.9))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	for b in _bits:
 		var p: Vector2 = b["p"]
 		var r: float = b["r"]
-		draw_circle(p, r, Color(_color, t))
-		draw_circle(p, r * 0.4, Color(1, 1, 1, t * 0.75))
+		var particle := GameArt.vfx_tex("particle")
+		if particle != null:
+			GameArt.draw_texture_centered(self, particle, p, Vector2(r * 4.0, r * 4.0), Color(_color, t))

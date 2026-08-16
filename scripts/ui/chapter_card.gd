@@ -16,8 +16,9 @@ var _status: String = ""
 var _reward: String = ""
 var _tex: TextureRect
 var _chip: PanelContainer
-var _back: Control
+var _back: TextureRect
 var _fx: Control
+var _lock_icon: TextureRect
 var _title_lbl: Label
 var _status_lbl: Label
 var _reward_lbl: Label
@@ -32,7 +33,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if _glow and unlocked:
-		queue_redraw()
+		var pulse: float = 0.62 + 0.38 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.004))
+		_back.modulate.a = pulse
 
 
 func setup(chapter: Dictionary, is_unlocked: bool, is_complete: bool, cleared: int, total: int, stars: int, max_stars: int) -> void:
@@ -64,7 +66,7 @@ func setup(chapter: Dictionary, is_unlocked: bool, is_complete: bool, cleared: i
 		StyleBTheme.style_on_space(_status_lbl, StyleBTheme.ACCENT)
 	GameArt.apply_planet_orb(_tex, planet_id, not unlocked)
 	_chip.add_theme_stylebox_override("panel", MapHud.glass_style(_accent if unlocked else Color("#64748B"), unlocked and not completed))
-	queue_redraw()
+	_refresh_fx()
 
 
 func apply_depth(signed_dist: float) -> void:
@@ -89,9 +91,11 @@ func planet_center() -> Vector2:
 func _ensure() -> void:
 	if _tex != null:
 		return
-	_back = Control.new()
+	_back = TextureRect.new()
 	_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_back.draw.connect(_on_back_draw)
+	_back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_back.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_back.texture = MapHud.select_glow_tex()
 	add_child(_back)
 	_tex = TextureRect.new()
 	_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -102,8 +106,13 @@ func _ensure() -> void:
 
 	_fx = Control.new()
 	_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_fx.draw.connect(_on_fx_draw)
 	add_child(_fx)
+	_lock_icon = TextureRect.new()
+	_lock_icon.texture = StyleBTheme.frame_tex("lock")
+	_lock_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_lock_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_lock_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fx.add_child(_lock_icon)
 
 	_chip = PanelContainer.new()
 	_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -151,33 +160,18 @@ func _layout() -> void:
 	if _fx:
 		_fx.position = Vector2.ZERO
 		_fx.size = size
+		_lock_icon.position = pc - Vector2(32, 32)
+		_lock_icon.size = Vector2(64, 64)
 	if _back:
-		_back.position = Vector2.ZERO
-		_back.size = size
+		_back.position = pc - Vector2(_planet_r * 1.18, _planet_r * 1.18)
+		_back.size = Vector2(_planet_r * 2.36, _planet_r * 2.36)
 
 
-func _draw() -> void:
-	_layout()
-	if _back:
-		_back.queue_redraw()
-	if _fx:
-		_fx.queue_redraw()
 
 
-func _on_back_draw() -> void:
-	var pc: Vector2 = planet_center()
-	var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.004)
-	MapHud.draw_planet_volume(
-		_back, pc, _planet_r, GameArt.planet_color(planet_id), _glow and unlocked, pulse
-	)
-
-
-func _on_fx_draw() -> void:
-	var pc: Vector2 = planet_center()
-	if GameArt.planet_tex(planet_id) == null:
-		GameArt.draw_planet(_fx, planet_id, pc, _planet_r, _tex.modulate)
-	if _glow and unlocked:
-		var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.004)
-		MapHud.draw_select_glow(_fx, pc, _planet_r, StyleBTheme.ACCENT if not completed else StyleBTheme.GOLD, pulse)
-	if not unlocked:
-		MapHud.draw_hex_lock(_fx, pc, 26.0)
+func _refresh_fx() -> void:
+	if _back == null:
+		return
+	_back.visible = _glow and unlocked
+	_back.modulate = Color(1, 0.82, 0.42, 0.8) if completed else Color(0.2, 0.9, 1.0, 0.8)
+	_lock_icon.visible = not unlocked

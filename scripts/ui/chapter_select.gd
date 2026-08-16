@@ -47,10 +47,12 @@ func _build() -> void:
 
 	var safe := UiChrome.safe_insets()
 
-	var bot_fade := ColorRect.new()
+	var bot_fade := TextureRect.new()
 	bot_fade.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	bot_fade.offset_top = -88.0
-	bot_fade.color = Color(0.01, 0.02, 0.05, 0.62)
+	bot_fade.texture = GameArt.tex("res://assets/ui/overlays/dim_42.png")
+	bot_fade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bot_fade.stretch_mode = TextureRect.STRETCH_SCALE
 	bot_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bot_fade)
 

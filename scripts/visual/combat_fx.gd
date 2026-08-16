@@ -168,38 +168,29 @@ func _draw() -> void:
 
 
 func _draw_beam(t: float) -> void:
-	draw_line(_from, _to, Color(_color, t * 0.22), 10.0)
-	draw_line(_from, _to, Color(_color, t * 0.7), 4.0)
-	draw_line(_from, _to, Color(1, 1, 1, t * 0.85), 1.6)
+	_draw_segment("beam", _from, _to, 14.0, Color(_color, t * 0.75))
 	_draw_muzzle(t)
-	draw_circle(_to, 7.0 * t + 3.0, Color(_color, t * 0.45))
-	draw_circle(_to, 3.0 * t + 1.5, Color.WHITE)
+	_draw_texture("hit", _to, Vector2(18.0 * t + 6.0, 18.0 * t + 6.0), Color(_color, t * 0.55))
 
 
 func _draw_bolt(t: float) -> void:
 	var head := _from.lerp(_to, 1.0 - t * 0.15)
 	var tail := _from.lerp(_to, clampf(1.0 - t - 0.18, 0.0, 1.0))
-	draw_line(tail, head, Color(_color, t * 0.35), 8.0)
-	draw_line(tail, head, Color(_color, t), 3.2)
-	draw_circle(head, 5.0 + 3.0 * t, Color(_color, t))
-	draw_circle(head, 2.4, Color.WHITE)
+	_draw_segment("bolt", tail, head, 16.0, Color(_color, t))
+	_draw_texture("hit", head, Vector2(12.0 + 8.0 * t, 12.0 + 8.0 * t), Color(_color, t))
 	_draw_muzzle(t)
-	if t < 0.45:
-		draw_circle(_to, 10.0 * (0.45 - t) / 0.45, Color(_color, t * 0.5))
 
 
 func _draw_blast(t: float) -> void:
-	var r := (1.0 - t) * 48.0 + 10.0
-	draw_circle(_to, r, Color(_color, t * 0.22))
-	draw_arc(_to, r, 0, TAU, 40, Color(_color, t * 0.9), 3.5)
-	draw_arc(_to, r * 0.62, 0, TAU, 32, Color(1, 1, 1, t * 0.55), 2.0)
+	var s := (1.0 - t) * 96.0 + 28.0
+	_draw_texture("blast", _to, Vector2(s, s), Color(_color, t * 0.85))
 	_draw_muzzle(t * 0.6)
-	draw_line(_from, _to, Color(_color, t * 0.25), 2.0)
+	_draw_segment("beam", _from, _to, 5.0, Color(_color, t * 0.2))
 
 
 func _draw_hit(t: float) -> void:
-	draw_circle(_to, 12.0 * (1.0 - t) + 4.0, Color(_color, t * 0.4))
-	draw_arc(_to, 10.0 * (1.0 - t) + 6.0, 0, TAU, 20, Color(1, 1, 1, t), 1.8)
+	var s := 18.0 * (1.0 - t) + 10.0
+	_draw_texture("hit", _to, Vector2(s, s), Color(_color, t))
 
 
 func _draw_soul(t: float) -> void:
@@ -214,12 +205,7 @@ func _draw_soul(t: float) -> void:
 
 func _draw_chain(t: float) -> void:
 	_draw_beam(t)
-	var dir := _to - _from
-	var n := dir.normalized() if dir.length_squared() > 4.0 else Vector2.UP
-	var side := Vector2(-n.y, n.x)
-	var mid := _from.lerp(_to, 0.5) + side * (8.0 * sin(t * 18.0))
-	draw_line(_from, mid, Color(_color, t * 0.9), 2.4)
-	draw_line(mid, _to, Color(1, 1, 1, t * 0.8), 1.6)
+	_draw_segment("beam", _from, _to, 7.0, Color(_color, t * 0.9))
 	var orb := GameArt.vfx_tex("soul_orb")
 	if orb != null:
 		GameArt.draw_texture_centered(self, orb, _to, Vector2(18, 18), Color(0.85, 0.7, 1.0, t))
@@ -242,33 +228,38 @@ func _draw_execute(t: float) -> void:
 	var s := 36.0 + (1.0 - t) * 28.0
 	if tex != null:
 		GameArt.draw_texture_centered(self, tex, _to, Vector2(s, s), Color(1, 1, 1, t))
-	else:
-		draw_circle(_to, s * 0.4, Color(_color, t * 0.5))
-		draw_arc(_to, s * 0.5, 0, TAU, 24, Color(1, 1, 1, t), 2.0)
 
 
 func _draw_muzzle(t: float) -> void:
 	var dir := (_to - _from)
 	if dir.length_squared() < 4.0:
-		draw_circle(_from, 6.0 * t + 2.0, Color(_color, t))
+		_draw_texture("muzzle", _from, Vector2(22.0, 22.0), Color(_color, t))
 		return
 	dir = dir.normalized()
-	var side := Vector2(-dir.y, dir.x)
-	var tip := _from + dir * (10.0 + 8.0 * t)
-	draw_colored_polygon(
-		PackedVector2Array([
-			_from + side * 3.0,
-			_from - side * 3.0,
-			tip,
-		]),
-		Color(_color, t * 0.85),
-	)
-	draw_circle(_from, 4.5 * t + 2.0, Color(1, 1, 1, t))
+	_draw_texture_rotated("muzzle", _from + dir * 16.0, Vector2(28.0 + 10.0 * t, 28.0 + 10.0 * t), dir.angle(), Color(_color, t * 0.85))
 
 
 func _draw_bits(t: float) -> void:
 	for b in _bits:
 		var p: Vector2 = b["p"]
 		var r: float = b["r"]
-		draw_circle(p, r, Color(_color, t))
-		draw_circle(p, r * 0.4, Color(1, 1, 1, t * 0.8))
+		_draw_texture("particle", p, Vector2(r * 4.0, r * 4.0), Color(_color, t))
+
+
+func _draw_texture(name: String, center: Vector2, size: Vector2, mod: Color = Color.WHITE) -> void:
+	var texture := GameArt.vfx_tex(name)
+	if texture != null:
+		GameArt.draw_texture_centered(self, texture, center, size, mod)
+
+
+func _draw_texture_rotated(name: String, center: Vector2, size: Vector2, angle: float, mod: Color = Color.WHITE) -> void:
+	draw_set_transform(center, angle, Vector2.ONE)
+	_draw_texture(name, Vector2.ZERO, size, mod)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+func _draw_segment(name: String, from: Vector2, to: Vector2, thickness: float, mod: Color) -> void:
+	var distance := from.distance_to(to)
+	if distance < 1.0:
+		return
+	_draw_texture_rotated(name, (from + to) * 0.5, Vector2(distance, thickness), (to - from).angle(), mod)

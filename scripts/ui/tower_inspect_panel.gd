@@ -4,16 +4,18 @@ extends Control
 
 signal branch_chosen(branch_id: String)
 signal upgrade_to_three
+signal sell_requested
 signal closed
 
 const POPUP_SIZE := Vector2(MapLayout.CELL * 2, MapLayout.CELL * 2)
 
 var _tower: Node2D = null
-var _overlay: ColorRect
+var _overlay: TextureRect
 var _popup: Panel
 var _title_label: Label
 var _content_box: VBoxContainer
 var _upgrade_btn: Button
+var _sell_btn: Button
 
 
 func _ready() -> void:
@@ -24,9 +26,11 @@ func _ready() -> void:
 
 
 func _build_ui() -> void:
-	_overlay = ColorRect.new()
+	_overlay = TextureRect.new()
 	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_overlay.color = Color(0, 0, 0, 0.35)
+	_overlay.texture = GameArt.tex("res://assets/ui/overlays/dim_35.png")
+	_overlay.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_overlay.stretch_mode = TextureRect.STRETCH_SCALE
 	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_overlay)
 
@@ -68,8 +72,16 @@ func _build_ui() -> void:
 	_upgrade_btn.pressed.connect(_on_upgrade_three)
 	root_vb.add_child(_upgrade_btn)
 
+	_sell_btn = Button.new()
+	_sell_btn.custom_minimum_size = Vector2(0, 24)
+	_sell_btn.add_theme_font_size_override("font_size", 9)
+	_sell_btn.visible = false
+	_sell_btn.pressed.connect(func() -> void: sell_requested.emit())
+	root_vb.add_child(_sell_btn)
+
 	StyleBTheme.style_compact_inspect(_popup)
 	StyleBTheme.style_compact_button(_upgrade_btn, StyleBTheme.ACCENT)
+	StyleBTheme.style_compact_button(_sell_btn, StyleBTheme.PATH_ORANGE)
 
 
 func show_tower(tower: Node2D, battle_state: BattleState) -> void:
@@ -91,6 +103,8 @@ func show_tower(tower: Node2D, battle_state: BattleState) -> void:
 
 	_clear_content()
 	_upgrade_btn.visible = false
+	_sell_btn.visible = true
+	_sell_btn.text = "出售 +%d 能量" % battle_state.get_tower_sell_refund(_tower)
 
 	if _tower.level == 1:
 		var cost2: int = battle_state.get_upgrade_cost(_tower.tower_id, 2)
@@ -111,7 +125,7 @@ func show_tower(tower: Node2D, battle_state: BattleState) -> void:
 		_add_hint("【%s】→ 3 级（%d 能量，现有 %d）" % [branch_name, cost3, battle_state.energy])
 		_upgrade_btn.text = "升级" if battle_state.energy >= cost3 else "能量不足"
 		_upgrade_btn.disabled = battle_state.energy < cost3
-		_upgrade_btn.visible = true
+	_upgrade_btn.visible = true
 	else:
 		_add_hint("已满级")
 

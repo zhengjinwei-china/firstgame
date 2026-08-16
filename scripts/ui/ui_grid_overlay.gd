@@ -6,16 +6,10 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	z_index = 0
-
-
-func _draw() -> void:
-	var step := 40.0
-	var c := Color(0.0, 0.9, 1.0, 0.045)
-	var x := 0.0
-	while x < size.x:
-		draw_line(Vector2(x, 0), Vector2(x, size.y), c, 1.0)
-		x += step
-	var y := 0.0
-	while y < size.y:
-		draw_line(Vector2(0, y), Vector2(size.x, y), c, 1.0)
-		y += step
+	var grid := TextureRect.new()
+	grid.set_anchors_preset(Control.PRESET_FULL_RECT)
+	grid.texture = GameArt.tex("res://assets/ui/overlays/grid_cyan.png")
+	grid.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	grid.stretch_mode = TextureRect.STRETCH_TILE
+	grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(grid)

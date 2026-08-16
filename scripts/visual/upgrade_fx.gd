@@ -42,19 +42,12 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var t := clampf(_life / _max_life, 0.0, 1.0)
-	var r := 18.0 + (1.0 - t) * 42.0
-	_draw_octagon(r, Color(_color, t * 0.85), 2.6)
-	_draw_octagon(r * 0.62, Color(1, 1, 1, t * 0.5), 1.5)
-	draw_circle(Vector2.ZERO, 16.0 * t, Color(_color, t * 0.35))
+	var s := 42.0 + (1.0 - t) * 78.0
+	var texture := GameArt.vfx_tex("upgrade")
+	if texture != null:
+		GameArt.draw_texture_centered(self, texture, Vector2.ZERO, Vector2(s, s), Color(1, 1, 1, t))
 	for b in _bits:
-		draw_circle(b["p"], b["r"], Color(_color, t))
-		draw_circle(b["p"], float(b["r"]) * 0.4, Color(1, 1, 1, t * 0.8))
-
-
-func _draw_octagon(radius: float, color: Color, width: float) -> void:
-	var pts := PackedVector2Array()
-	for i in 8:
-		var a := TAU * float(i) / 8.0 + PI / 8.0
-		pts.append(Vector2(cos(a), sin(a)) * radius)
-	pts.append(pts[0])
-	draw_polyline(pts, color, width, true)
+		var r: float = b["r"]
+		var particle := GameArt.vfx_tex("particle")
+		if particle != null:
+			GameArt.draw_texture_centered(self, particle, b["p"], Vector2(r * 4.0, r * 4.0), Color(_color, t))

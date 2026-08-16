@@ -4,7 +4,7 @@ signal card_pressed
 
 var tower_id: String = "pulse"
 var _selected: bool = false
-var _icon_area: Control
+var _icon_area: TextureRect
 var _name_lbl: Label
 var _cost_lbl: Label
 
@@ -25,10 +25,12 @@ func setup(tower: Dictionary) -> void:
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
 
-	_icon_area = Control.new()
+	_icon_area = TextureRect.new()
 	_icon_area.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_icon_area.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_icon_area.draw.connect(func(): _draw_tower_icon(_icon_area, tower_id))
+	_icon_area.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_icon_area.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_icon_area.texture = GameArt.tower_preview_tex(tower_id)
 	vb.add_child(_icon_area)
 
 	_name_lbl = Label.new()
@@ -65,7 +67,6 @@ func apply_layout(card_size: Vector2) -> void:
 	icon_sz = minf(icon_sz, card_size.x - 12.0)
 	if _icon_area:
 		_icon_area.custom_minimum_size = Vector2(icon_sz, icon_sz)
-		_icon_area.queue_redraw()
 	if _name_lbl:
 		_name_lbl.add_theme_font_size_override("font_size", 12)
 	if _cost_lbl:
@@ -77,7 +78,7 @@ func set_selected(selected: bool) -> void:
 	if GameData.is_relic_tower(tower_id):
 		add_theme_stylebox_override("panel", StyleBTheme.relic_card_style(selected, 18))
 		return
-	var s: StyleBoxFlat
+	var s: StyleBox
 	if selected:
 		s = StyleBTheme.make_panel_style(Color("#0D333C"), StyleBTheme.ACCENT, 10)
 	else:
@@ -86,15 +87,7 @@ func set_selected(selected: bool) -> void:
 	s.content_margin_right = 4
 	s.content_margin_top = 4
 	s.content_margin_bottom = 4
-	s.shadow_size = 8 if selected else 4
 	add_theme_stylebox_override("panel", s)
-
-
-func _draw_tower_icon(c: Control, tid: String) -> void:
-	c.draw_rect(Rect2(Vector2.ZERO, c.size), Color("#152238"))
-	var border := Color("#C084FC88") if GameData.is_relic_tower(tid) else Color("#00E5FF55")
-	c.draw_rect(Rect2(Vector2.ZERO, c.size), border, false, 1.5)
-	GameArt.draw_tower(c, tid, c.size * 0.5, minf(c.size.x, c.size.y) * 0.9)
 
 
 func _gui_input(event: InputEvent) -> void:

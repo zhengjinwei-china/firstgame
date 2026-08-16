@@ -345,9 +345,7 @@ func _spawn_fx(to_global: Vector2, aoe: bool) -> void:
 
 
 func _draw() -> void:
-	# 阴影与底座固定；只有枪管转向目标
-	draw_circle(Vector2(0, 16), 20.0, Color(0, 0, 0, 0.22))
-	draw_arc(Vector2.ZERO, 30.0, 0, TAU, 40, Color("#00E5FF33"), 2.0)
+	# All battle visuals are PNG layers; animation only changes transforms/modulate.
 	if level >= 3:
 		_draw_level3_aura()
 	elif level >= 2:
@@ -370,7 +368,7 @@ func _draw() -> void:
 		PixelIcons.draw_branch_badge(self, branch_id, Vector2(28, -30), 11.0 if level < 3 else 13.0)
 	if _selected:
 		var rng := _range_px()
-		draw_arc(Vector2.ZERO, rng, 0, TAU, 64, Color("#00E5FF44"), 2.5)
+		_draw_texture_centered("ring", Vector2.ZERO, Vector2(rng * 2.0, rng * 2.0), Color(0, 0.9, 1.0, 0.25))
 	if _muzzle > 0.0:
 		_draw_muzzle()
 
@@ -385,159 +383,36 @@ func _branch_tint() -> Color:
 
 func _draw_branch_underlay() -> void:
 	var c := PixelIcons.get_branch_color(branch_id)
-	var a := 0.12 + 0.04 * sin(_pulse * 3.0)
-	draw_circle(Vector2.ZERO, 38.0, Color(c.r, c.g, c.b, a))
+	_draw_texture_centered("branch", Vector2.ZERO, Vector2(82, 82), Color(c.r, c.g, c.b, 0.22))
 
 
 func _draw_level3_aura() -> void:
 	var c := PixelIcons.get_branch_color(branch_id)
-	var pulse := 0.55 + 0.45 * sin(_pulse * 4.0)
-	draw_circle(Vector2.ZERO, 48.0 + pulse * 4.0, Color(c.r, c.g, c.b, 0.10 + 0.06 * pulse))
-	draw_arc(Vector2.ZERO, 42.0 + pulse * 3.0, 0, TAU, 48, Color(c.r, c.g, c.b, 0.35 + 0.25 * pulse), 2.0)
-	draw_arc(Vector2.ZERO, 52.0 + pulse * 2.0, _pulse, _pulse + TAU * 0.55, 28, Color(1, 1, 1, 0.18 + 0.12 * pulse), 1.5)
-	# 环绕光点
-	for i in 6:
-		var a := _pulse * 2.2 + float(i) * TAU / 6.0
-		var r := 46.0 + sin(_pulse * 5.0 + float(i)) * 3.0
-		var p := Vector2(cos(a), sin(a)) * r
-		draw_circle(p, 2.2 + pulse, Color(1, 1, 1, 0.55))
-		draw_circle(p, 4.5, Color(c.r, c.g, c.b, 0.25))
+	var pulse := 0.86 + 0.14 * sin(_pulse * 4.0)
+	_draw_texture_rotated("aura", Vector2.ZERO, Vector2(112, 112) * pulse, _pulse * 0.35, Color(c.r, c.g, c.b, 0.65))
 
 
 func _draw_branch_overlay() -> void:
-	match branch_id:
-		"frost", "freeze":
-			_draw_frost_fx()
-		"rapid":
-			_draw_rapid_fx()
-		"siege", "pierce", "spike", "devour":
-			_draw_pierce_fx()
-		"blast", "cluster", "napalm", "flame", "lance":
-			_draw_fire_fx()
-		"field", "bind":
-			_draw_field_fx()
-		"overload", "chain":
-			_draw_overload_fx()
-		"damage", "wither":
-			_draw_buff_fx(Color("#FC8181"))
-		"range", "crown":
-			_draw_buff_fx(Color("#68D391"))
-		_:
-			_draw_buff_fx(PixelIcons.get_branch_color(branch_id))
+	var c := PixelIcons.get_branch_color(branch_id)
+	var pulse := 0.88 + 0.12 * sin(_pulse * 5.0)
+	_draw_texture_rotated("branch", Vector2.ZERO, Vector2(76, 76) * pulse, -_pulse * 0.3, Color(c.r, c.g, c.b, 0.62))
 
 
 func _draw_muzzle() -> void:
 	var dir := Vector2(cos(_aim_angle), sin(_aim_angle))
-	var side := Vector2(-dir.y, dir.x)
-	var origin := dir * 28.0
-	var tip := dir * (42.0 + 10.0 * _muzzle)
-	var col := Color("#00E5FF")
-	match tower_id:
-		"hammer", "mine":
-			col = Color("#FF7A18")
-		"prism":
-			col = Color("#C4B5FD")
-		"gravity":
-			col = Color("#38BDF8")
-		"relay":
-			col = Color("#34D399")
-		"ossuary":
-			col = Color("#4ADE80")
-		"arcanist":
-			col = Color("#C084FC")
-		"wyrm":
-			col = Color("#FB923C")
-		"lich":
-			col = Color("#A78BFA")
-	draw_colored_polygon(
-		PackedVector2Array([
-			origin + side * 4.0,
-			origin - side * 4.0,
-			tip,
-		]),
-		Color(col.r, col.g, col.b, _muzzle),
-	)
-	draw_circle(origin, 5.0 * _muzzle + 2.0, Color(1, 1, 1, _muzzle))
+	_draw_texture_rotated("muzzle", dir * (30.0 + 8.0 * _muzzle), Vector2(32, 32), dir.angle(), Color(1, 1, 1, _muzzle))
 
 
-func _draw_frost_fx() -> void:
-	var icy := Color(0.55, 0.85, 1.0, 0.55 if level < 3 else 0.8)
-	# 冰晶尖刺
-	for i in (4 if level < 3 else 6):
-		var a := float(i) * TAU / float(4 if level < 3 else 6) + _pulse * 0.4
-		var tip := Vector2(cos(a), sin(a)) * (34.0 if level < 3 else 40.0)
-		var side := Vector2(-sin(a), cos(a)) * 5.0
-		draw_colored_polygon(PackedVector2Array([tip, tip * 0.45 + side, tip * 0.45 - side]), icy)
-	# 飘落冰屑
-	for i in (3 if level < 3 else 6):
-		var t := fmod(_pulse * 0.7 + float(i) * 0.37, 1.0)
-		var x := sin(_pulse * 1.3 + float(i) * 2.1) * 18.0
-		var y := lerpf(-36.0, 18.0, t)
-		draw_circle(Vector2(x, y), 1.6 if level < 3 else 2.2, Color(0.8, 0.95, 1.0, 0.7 * (1.0 - t)))
-	if level >= 3:
-		draw_arc(Vector2.ZERO, 30.0, 0, TAU, 36, Color(0.6, 0.9, 1.0, 0.35 + 0.2 * sin(_pulse * 5.0)), 2.0)
+func _draw_texture_centered(name: String, center: Vector2, size: Vector2, mod: Color = Color.WHITE) -> void:
+	var texture := GameArt.vfx_tex(name)
+	if texture != null:
+		GameArt.draw_texture_centered(self, texture, center, size, mod)
 
 
-func _draw_rapid_fx() -> void:
-	var col := Color(1.0, 0.85, 0.35, 0.55 if level < 3 else 0.85)
-	for i in (2 if level < 3 else 4):
-		var a := _aim_angle + PI + (float(i) - 1.0) * 0.18
-		var p0 := Vector2(cos(a), sin(a)) * 18.0
-		var p1 := Vector2(cos(a), sin(a)) * (34.0 + sin(_pulse * 12.0 + float(i)) * 4.0)
-		draw_line(p0, p1, col, 2.0 if level < 3 else 2.8)
-	if level >= 3:
-		draw_circle(Vector2.ZERO, 10.0 + sin(_pulse * 10.0) * 2.0, Color(1.0, 0.9, 0.4, 0.25))
-
-
-func _draw_pierce_fx() -> void:
-	var col := Color(0.7, 0.45, 1.0, 0.5 if level < 3 else 0.8)
-	var dir := Vector2(cos(_aim_angle), sin(_aim_angle))
-	draw_line(dir * 12.0, dir * (36.0 if level < 3 else 44.0), col, 2.5)
-	if level >= 3:
-		draw_circle(dir * 40.0, 4.0 + sin(_pulse * 8.0) * 1.5, Color(1, 1, 1, 0.7))
-		draw_arc(Vector2.ZERO, 28.0, _aim_angle - 0.5, _aim_angle + 0.5, 12, col, 2.0)
-
-
-func _draw_fire_fx() -> void:
-	var hot := Color(1.0, 0.45, 0.15, 0.45 if level < 3 else 0.7)
-	for i in (3 if level < 3 else 5):
-		var a := _pulse * 3.0 + float(i) * TAU / 5.0
-		var r := 22.0 + sin(_pulse * 6.0 + float(i)) * 6.0
-		var p := Vector2(cos(a), sin(a) - 0.35) * r
-		draw_circle(p, 4.0 if level < 3 else 5.5, hot)
-		draw_circle(p + Vector2(0, -3), 2.0, Color(1.0, 0.85, 0.3, 0.55))
-	if level >= 3:
-		draw_circle(Vector2(0, -8), 20.0 + sin(_pulse * 5.0) * 3.0, Color(1.0, 0.35, 0.1, 0.18))
-
-
-func _draw_field_fx() -> void:
-	var col := Color(0.4, 0.75, 1.0, 0.35 if level < 3 else 0.55)
-	var r := 26.0 + sin(_pulse * 3.5) * 3.0
-	draw_arc(Vector2.ZERO, r, 0, TAU, 40, col, 2.0)
-	if level >= 3:
-		draw_arc(Vector2.ZERO, r + 8.0, -_pulse, -_pulse + TAU * 0.7, 24, Color(0.7, 0.9, 1.0, 0.4), 1.5)
-		draw_circle(Vector2.ZERO, 8.0, Color(0.5, 0.85, 1.0, 0.2 + 0.1 * sin(_pulse * 4.0)))
-
-
-func _draw_overload_fx() -> void:
-	var col := Color(1.0, 0.55, 0.9, 0.5 if level < 3 else 0.8)
-	for i in (3 if level < 3 else 5):
-		var a := _pulse * 5.0 + float(i) * 1.7
-		var p0 := Vector2(cos(a), sin(a)) * 12.0
-		var p1 := Vector2(cos(a + 0.4), sin(a + 0.4)) * 30.0
-		draw_line(p0, p1, col, 1.8)
-	if level >= 3:
-		draw_circle(Vector2.ZERO, 14.0 + sin(_pulse * 9.0) * 3.0, Color(1.0, 0.7, 1.0, 0.22))
-
-
-func _draw_buff_fx(col: Color) -> void:
-	var a := 0.3 if level < 3 else 0.55
-	draw_arc(Vector2.ZERO, 32.0 + sin(_pulse * 3.0) * 2.0, 0, TAU, 36, Color(col.r, col.g, col.b, a), 2.0)
-	if level >= 3:
-		for i in 4:
-			var ang := _pulse * 2.0 + float(i) * TAU / 4.0
-			var p := Vector2(cos(ang), sin(ang)) * 36.0
-			draw_circle(p, 2.5, Color(col.r, col.g, col.b, 0.7))
+func _draw_texture_rotated(name: String, center: Vector2, size: Vector2, angle: float, mod: Color = Color.WHITE) -> void:
+	draw_set_transform(center, angle, Vector2.ONE)
+	_draw_texture_centered(name, Vector2.ZERO, size, mod)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 func _note_kill(enemy: Node) -> void:
@@ -578,17 +453,18 @@ func _draw_relic_fx() -> void:
 
 func _draw_lich_tethers() -> void:
 	var neighbor_r2 := (MapLayout.CELL * 2.2) * (MapLayout.CELL * 2.2)
-	var col := Color(0.66, 0.55, 1.0, 0.45 + 0.2 * sin(_pulse * 3.0))
 	for t in CombatQuery.towers:
 		if t == self or not is_instance_valid(t):
 			continue
 		if global_position.distance_squared_to(t.global_position) > neighbor_r2:
 			continue
 		var to_local: Vector2 = to_local(t.global_position)
-		draw_line(Vector2.ZERO, to_local, col, 2.0)
+		var distance := to_local.length()
+		if distance > 1.0:
+			draw_set_transform(to_local * 0.5, to_local.angle(), Vector2.ONE)
+			GameArt.draw_texture_centered(self, GameArt.vfx_tex("tether"), Vector2.ZERO, Vector2(distance, 8.0), Color(0.75, 0.55, 1.0, 0.65))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		var mid := to_local * 0.5
 		var orb := GameArt.vfx_tex("soul_orb")
 		if orb != null:
 			GameArt.draw_texture_centered(self, orb, mid, Vector2(12, 12), Color(0.75, 0.55, 1.0, 0.8))
-		else:
-			draw_circle(mid, 3.0, Color(0.85, 0.7, 1.0, 0.8))

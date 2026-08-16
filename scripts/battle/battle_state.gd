@@ -28,8 +28,9 @@ func reset_for_battle(level: Dictionary = {}) -> void:
 	enemy_avg_level = int(level.get("enemy_avg_level", 1))
 	hull_hp_max = int(cfg.get("hull_hp_max", 10))
 	var start_hull: int = int(cfg.get("hull_hp_start", 10))
-	hull_hp = RunState.hull_hp if RunState.hull_hp > 0 else start_hull
-	hull_hp = mini(hull_hp, hull_hp_max)
+	# Hull is a per-level resource. RunState only carries the value while a battle
+	# is active so a victory shortcut cannot leak damage into the next level.
+	hull_hp = start_hull
 	var base_energy: int = int(level.get("energy_start", cfg.get("energy_start", 180)))
 	energy = base_energy + int(tech_modifiers.get("start_energy", 0))
 	alloy = SaveManager.alloy
@@ -83,6 +84,22 @@ func on_enemy_killed(enemy_id: String = "", gold_override: int = -1) -> void:
 
 func get_upgrade_cost(tower_id: String, target_level: int) -> int:
 	return CombatStats.get_upgrade_cost(tower_id, target_level)
+
+
+func get_tower_invested_cost(tower_id: String, level: int) -> int:
+	var total: int = get_build_cost(tower_id)
+	if level >= 2:
+		total += get_upgrade_cost(tower_id, 2)
+	if level >= 3:
+		total += get_upgrade_cost(tower_id, 3)
+	return total
+
+
+func get_tower_sell_refund(tower) -> int:
+	if tower == null:
+		return 0
+	var invested: int = get_tower_invested_cost(str(tower.tower_id), int(tower.level))
+	return maxi(0, int(round(float(invested) * get_sell_refund_rate())))
 
 
 func current_level_enemy_avg() -> int:

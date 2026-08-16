@@ -59,19 +59,25 @@ static func make_rule() -> Control:
 	var wrap := HBoxContainer.new()
 	wrap.add_theme_constant_override("separation", 8)
 	wrap.custom_minimum_size = Vector2(0, 14)
-	var left := ColorRect.new()
+	var left := TextureRect.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left.custom_minimum_size = Vector2(0, 2)
-	left.color = StyleBTheme.ACCENT
+	left.texture = GameArt.tex("res://assets/ui/overlays/rule_cyan.png")
+	left.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	left.stretch_mode = TextureRect.STRETCH_SCALE
 	left.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var hex := ColorRect.new()
+	var hex := TextureRect.new()
 	hex.custom_minimum_size = Vector2(8, 8)
-	hex.color = StyleBTheme.ACCENT
+	hex.texture = GameArt.tex("res://assets/ui/frames/icon_tile.png")
+	hex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	hex.stretch_mode = TextureRect.STRETCH_SCALE
 	hex.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var right := ColorRect.new()
+	var right := TextureRect.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.custom_minimum_size = Vector2(0, 2)
-	right.color = StyleBTheme.ACCENT
+	right.texture = GameArt.tex("res://assets/ui/overlays/rule_cyan.png")
+	right.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	right.stretch_mode = TextureRect.STRETCH_SCALE
 	right.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wrap.add_child(left)
 	wrap.add_child(hex)
@@ -166,9 +172,12 @@ static func make_tier_pips(current: int, total: int = 5, fill: Color = Color(0, 
 	row.add_theme_constant_override("separation", 8)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	for i in total:
-		var pip := ColorRect.new()
+		var pip := TextureRect.new()
 		pip.custom_minimum_size = Vector2(18, 10)
-		pip.color = fill if i < current else Color("#1E293B")
+		pip.texture = GameArt.tex("res://assets/ui/frames/pip_on.png" if i < current else "res://assets/ui/frames/pip_off.png")
+		pip.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pip.stretch_mode = TextureRect.STRETCH_SCALE
+		pip.modulate = fill if i < current else Color.WHITE
 		pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(pip)
 	return row

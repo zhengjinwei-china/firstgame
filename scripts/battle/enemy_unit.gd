@@ -35,7 +35,9 @@ var _path_length: float = 1.0
 var _hit_flash: float = 0.0
 var _loco_kind: String = "hex_mid"
 var _body: MeshInstance2D
-var _shadow: Node2D
+var _shadow: Sprite2D
+var _hp_bar: TextureProgressBar
+var _shield_fx: Sprite2D
 var _mesh: ArrayMesh
 var _mesh_uvs: PackedVector2Array
 var _mesh_idx: PackedInt32Array
@@ -187,7 +189,7 @@ func _physics_process(delta: float) -> void:
 	_sync_pose()
 	_maybe_sync_mesh()
 	if _shield_hp > 0.0 or ((_body == null or not _body.visible) and _hit_flash > 0.0):
-		queue_redraw()
+		_update_overlay()
 
 
 func _process_flying(delta: float) -> void:
@@ -217,7 +219,7 @@ func _process_flying(delta: float) -> void:
 	_sync_pose()
 	_maybe_sync_mesh()
 	if _shield_hp > 0.0 or ((_body == null or not _body.visible) and _hit_flash > 0.0):
-		queue_redraw()
+		_update_overlay()
 
 
 func _update_bank(delta: float) -> void:
@@ -231,11 +233,31 @@ func _update_bank(delta: float) -> void:
 
 func _ensure_visuals() -> void:
 	if _shadow == null:
-		_shadow = Node2D.new()
+		_shadow = Sprite2D.new()
 		_shadow.name = "Shadow"
 		_shadow.z_index = -2
-		_shadow.draw.connect(_draw_shadow)
+		_shadow.texture = GameArt.vfx_tex("shadow")
+		_shadow.centered = true
 		add_child(_shadow)
+	if _hp_bar == null:
+		_hp_bar = TextureProgressBar.new()
+		_hp_bar.name = "HealthBar"
+		_hp_bar.position = Vector2(-24, -35)
+		_hp_bar.size = Vector2(48, 8)
+		_hp_bar.texture_under = GameArt.vfx_tex("hp_track")
+		_hp_bar.texture_progress = GameArt.vfx_tex("hp_green")
+		_hp_bar.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_hp_bar.show_percentage = false
+		_hp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_hp_bar)
+	if _shield_fx == null:
+		_shield_fx = Sprite2D.new()
+		_shield_fx.name = "ShieldFx"
+		_shield_fx.texture = GameArt.vfx_tex("shield")
+		_shield_fx.scale = Vector2(0.38, 0.38)
+		_shield_fx.z_index = 1
+		_shield_fx.visible = false
+		add_child(_shield_fx)
 	if _body == null:
 		_mesh = ArrayMesh.new()
 		_body = MeshInstance2D.new()
@@ -252,6 +274,7 @@ func _ensure_visuals() -> void:
 	_mesh_idx = _Locomotion.grid_indices()
 	_sync_pose()
 	_sync_mesh()
+	_update_overlay()
 
 
 func _maybe_sync_mesh() -> void:
@@ -287,11 +310,21 @@ func _sync_pose() -> void:
 	_body.modulate = Color.WHITE.lerp(Color(1.0, 0.55, 0.25), _hit_flash)
 	if _shadow and absf(_pose_height - _last_shadow_h) > 0.05:
 		_last_shadow_h = _pose_height
-		_shadow.queue_redraw()
+	_update_overlay()
 
 
-func _draw_shadow() -> void:
-	_Locomotion.draw_shadow(_shadow, _is_flying, _sprite_size, _pose_height)
+func _update_overlay() -> void:
+	if _shadow != null:
+		_shadow.position = Vector2(0, (12.0 if _is_flying else 9.0) + _pose_height * 2.2)
+		_shadow.scale = Vector2(_sprite_size / 128.0 * (1.12 - _pose_height * 0.18), 0.38)
+	if _hp_bar != null:
+		_hp_bar.value = clampf(_hp / maxf(_max_hp, 1.0), 0.0, 1.0) * 100.0
+		_hp_bar.position.y = -40.0 if enemy_id == "boss" else -35.0
+		var ratio := clampf(_hp / maxf(_max_hp, 1.0), 0.0, 1.0)
+		_hp_bar.texture_progress = GameArt.vfx_tex("hp_green" if ratio >= 0.55 else ("hp_yellow" if ratio >= 0.28 else "hp_red"))
+	if _shield_fx != null:
+		_shield_fx.visible = _shield_hp > 0.0
+		_shield_fx.modulate = Color(1, 1, 1, 0.58 + 0.24 * sin(_anim * 6.0))
 
 
 func _leak_now() -> void:
@@ -317,12 +350,12 @@ func take_damage(amount: float, slow_on_hit: float = 0.0, _armor_pierce: float =
 			_shield_hp -= vs_shield
 			_hit_flash = 0.7
 			_sync_pose()
-			queue_redraw()
+			_update_overlay()
 			return
 	_hp -= dmg
 	_hit_flash = 1.0
 	_sync_pose()
-	queue_redraw()
+	_update_overlay()
 	_check_boss_phases()
 	if _hp <= 0.0:
 		var split_n := int(_stats.get("split_count", 0))
@@ -358,43 +391,3 @@ func _check_boss_phases() -> void:
 		var summon_n := int(ph.get("summon_count", 0))
 		if summon_n > 0:
 			request_summon.emit(str(ph.get("summon_id", "scout")), summon_n)
-
-
-func _draw() -> void:
-	if _body == null or not _body.visible:
-		var flash := Color.WHITE.lerp(Color(1.0, 0.55, 0.25), _hit_flash)
-		var origin := _Locomotion.body_origin(_loco_kind, _gait, _pose_height, _is_flying)
-		_Locomotion.draw_shadow(self, _is_flying, _sprite_size, _pose_height)
-		draw_set_transform(origin, _Locomotion.body_rotation(_facing, _bank), Vector2.ONE)
-		GameArt.draw_enemy(self, enemy_id, Vector2.ZERO, flash, _sprite_size)
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	_draw_hp_bar()
-	if _shield_hp > 0.0:
-		var pulse := 0.65 + 0.35 * sin(_anim * 6.0)
-		draw_arc(Vector2.ZERO, 24.0, 0, TAU, 36, Color(0.4, 0.85, 1.0, 0.35 * pulse), 3.0)
-		draw_arc(Vector2.ZERO, 24.0, 0, TAU, 36, Color(0.55, 0.95, 1.0, 0.85), 1.5)
-
-
-func _draw_hp_bar() -> void:
-	if _max_hp <= 0.0:
-		return
-	var ratio := clampf(_hp / _max_hp, 0.0, 1.0)
-	var bar_w := 46.0 if enemy_id == "boss" else 34.0
-	var bar_h := 5.0
-	var y := -32.0 if enemy_id != "boss" else -40.0
-	var x0 := -bar_w * 0.5
-	draw_rect(Rect2(x0 - 2, y - 2, bar_w + 4, bar_h + 4), Color(0.04, 0.07, 0.12, 0.9))
-	draw_rect(Rect2(x0 - 2, y - 2, bar_w + 4, bar_h + 4), Color("#00E5FF88"), false, 1.0)
-	draw_rect(Rect2(x0, y, bar_w, bar_h), Color("#0B1220"))
-	var fill := Color("#22C55E")
-	if ratio < 0.55:
-		fill = Color("#EAB308")
-	if ratio < 0.28:
-		fill = Color("#EF4444")
-	var fw := bar_w * ratio
-	if fw > 0.5:
-		draw_rect(Rect2(x0, y, fw, bar_h), fill)
-		draw_rect(Rect2(x0, y, fw, 1.6), Color(1, 1, 1, 0.4))
-	if _shield_hp > 0.0:
-		var sh := clampf(_shield_hp / maxf(_max_hp * 0.6, 1.0), 0.0, 1.0)
-		draw_rect(Rect2(x0, y - 3, bar_w * sh, 2.0), Color("#38BDF8"))

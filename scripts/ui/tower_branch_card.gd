@@ -35,16 +35,15 @@ func setup(
 	icon_row.add_theme_constant_override("separation", 12)
 	vb.add_child(icon_row)
 
-	var icon := Control.new()
+	var icon := TextureRect.new()
 	icon.custom_minimum_size = Vector2(72, 72)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	var bid := branch_id
 	var tid := tower_id
-	icon.draw.connect(func():
-		icon.draw_rect(Rect2(Vector2.ZERO, icon.size), Color("#152238"))
-		icon.draw_rect(Rect2(Vector2.ZERO, icon.size), PixelIcons.get_branch_color(bid), false, 2.0)
-		GameArt.draw_tower_with_branch(icon, tid, bid, icon.size * 0.5, 64.0)
-	)
+	icon.texture = GameArt.tower_preview_tex(tid)
+	icon.modulate = Color.WHITE.lerp(PixelIcons.get_branch_color(bid), 0.18)
 	icon_row.add_child(icon)
 
 	var title_box := VBoxContainer.new()
@@ -79,7 +78,6 @@ func setup(
 	vb.add_child(cost_lbl)
 
 	StyleBTheme.style_panel(self)
-	icon.queue_redraw()
 
 
 func set_highlighted(on: bool) -> void:

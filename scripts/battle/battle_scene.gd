@@ -56,6 +56,8 @@ var _map_shift: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
+	# A previous battle may have used 2x speed before the scene was replaced.
+	Engine.time_scale = 1.0
 	add_to_group("battle_scene")
 	paths = $Paths
 	towers_root = $Towers
@@ -78,6 +80,7 @@ func _ready() -> void:
 	tower_inspect = TOWER_INSPECT_PANEL.new()
 	tower_inspect.branch_chosen.connect(_on_tower_branch_chosen)
 	tower_inspect.upgrade_to_three.connect(_on_tower_upgrade_three)
+	tower_inspect.sell_requested.connect(_on_tower_sell)
 	add_child(tower_inspect)
 	tower_inspect.z_index = 200
 	tower_inspect.hide_panel()
@@ -162,7 +165,6 @@ func _apply_style_b_ui() -> void:
 		dock_bg.content_margin_right = 0
 		dock_bg.content_margin_top = 0
 		dock_bg.content_margin_bottom = 0
-		dock_bg.shadow_size = 10
 		_bottom_dock.add_theme_stylebox_override("panel", dock_bg)
 
 
@@ -182,40 +184,10 @@ func _setup_start_button() -> void:
 
 
 func _style_start_battle_button(btn: Button) -> void:
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color("#0D9488EE")
-	normal.border_color = Color("#5EEAD4")
-	normal.set_border_width_all(2)
-	normal.set_corner_radius_all(6)
-	normal.content_margin_left = 28
-	normal.content_margin_right = 28
-	normal.content_margin_top = 16
-	normal.content_margin_bottom = 16
-	normal.shadow_color = Color("#00E5FF66")
-	normal.shadow_size = 14
-	normal.shadow_offset = Vector2(0, 4)
-
-	var hover := normal.duplicate() as StyleBoxFlat
-	hover.bg_color = Color("#14B8A6F0")
-	hover.border_color = Color("#99F6E4")
-	hover.shadow_color = Color("#00E5FF88")
-	hover.shadow_size = 18
-
-	var pressed := normal.duplicate() as StyleBoxFlat
-	pressed.bg_color = Color("#0F766EF5")
-	pressed.border_color = Color("#5EEAD4")
-	pressed.shadow_size = 8
-	pressed.shadow_offset = Vector2(0, 2)
-
-	btn.add_theme_stylebox_override("normal", normal)
-	btn.add_theme_stylebox_override("hover", hover)
-	btn.add_theme_stylebox_override("pressed", pressed)
-	btn.add_theme_stylebox_override("focus", normal)
+	StyleBTheme.style_primary_button(btn)
 	btn.add_theme_color_override("font_color", Color.WHITE)
 	btn.add_theme_color_override("font_hover_color", Color.WHITE)
 	btn.add_theme_color_override("font_pressed_color", Color("#E0F2FE"))
-	btn.add_theme_color_override("font_outline_color", Color("#042F2EAA"))
-	btn.add_theme_constant_override("outline_size", 4)
 	btn.clip_text = false
 
 
@@ -274,9 +246,11 @@ func _setup_ui_layers() -> void:
 func _ensure_fullscreen_bg() -> void:
 	if has_node("BattleBgFill"):
 		return
-	var bg := ColorRect.new()
+	var bg := TextureRect.new()
 	bg.name = "BattleBgFill"
-	bg.color = StyleBTheme.BG_DEEP
+	bg.texture = GameArt.map_tex("bg_battle")
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg.z_index = -10
@@ -470,6 +444,7 @@ func _hide_manage_menu() -> void:
 func _on_restart_level() -> void:
 	_hide_manage_menu()
 	get_tree().paused = false
+	Engine.time_scale = 1.0
 	get_tree().change_scene_to_file("res://scenes/battle/battle.tscn")
 
 
@@ -482,6 +457,7 @@ func _on_exit_level() -> void:
 		Engine.time_scale = 1.0
 		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 		return
+	Engine.time_scale = 1.0
 	RunState.nightmare_mode = false
 	var cid: int = GameData.get_chapter_id_for_level(RunState.current_level_id)
 	if cid > 0:
@@ -1218,6 +1194,24 @@ func _on_tower_upgrade_three() -> void:
 	_set_status("升到 3 级了！")
 
 
+func _on_tower_sell() -> void:
+	var tower = tower_inspect.get_tower_ref()
+	if tower == null or not is_instance_valid(tower):
+		tower_inspect.hide_panel()
+		return
+	var refund: int = battle_state.get_tower_sell_refund(tower)
+	grid.remove(tower.cell)
+	battle_state.placed_towers.erase(tower)
+	if not _sandbox:
+		battle_state.energy += refund
+	tower.set_selected(false)
+	tower.queue_free()
+	tower_inspect.hide_panel()
+	get_tree().call_group("towers", "invalidate_aura")
+	hud.refresh()
+	_set_status("已出售【%s】，返还 %d 能量" % [GameData.get_tower(tower.tower_id).get("name", tower.tower_id), refund])
+
+
 func _on_enemy_leaked(enemy_id: String) -> void:
 	if _sandbox:
 		return
@@ -1291,6 +1285,8 @@ func _on_victory_tech() -> void:
 
 func _on_victory_next(next_id: int) -> void:
 	get_tree().paused = false
+	Engine.time_scale = 1.0
+	RunState.hull_hp = int(GameData.config.get("hull_hp_start", 10))
 	RunState.nightmare_mode = false
 	if not SaveManager.is_level_unlocked(next_id):
 		var cid: int = GameData.get_chapter_id_for_level(RunState.current_level_id)

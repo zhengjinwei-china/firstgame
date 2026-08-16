@@ -10,11 +10,13 @@ BALANCE = json.loads((ROOT / "data/combat_balance.json").read_text())
 
 ENEMIES = {e["id"]: e for e in BALANCE["enemies"]}
 LEVEL_BAL = {int(l["id"]): l for l in BALANCE["levels"]}
+RUNTIME_LEVEL_HP_GROWTH = 0.06
 
 
 def enemy_hp(enemy_id: str, hp_scale: float, enemy_level: int) -> float:
     base = ENEMIES[enemy_id]["hp"]
-    level_mult = 1.0 + (enemy_level - 1) * 0.12
+    # Keep the report in lockstep with CombatStats.get_enemy_combat().
+    level_mult = 1.0 + (enemy_level - 1) * RUNTIME_LEVEL_HP_GROWTH
     return base * hp_scale * level_mult
 
 

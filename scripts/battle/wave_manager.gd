@@ -46,27 +46,61 @@ func start_next_wave() -> void:
 func _spawn_wave(wave: Dictionary) -> void:
 	_spawning = true
 	_spawn_complete = false
+	# 每条路线从 t=0 开始自己的出怪时间轴，再合并排序。这样 A/B/C
+	# 会真正同时施压，同时仍保持同一路线内的敌人顺序。
+	var events: Array[Dictionary] = []
+	var enemy_level: int = int(wave.get("enemy_level", battle_state.current_level_enemy_avg()))
+	var stream_order: int = 0
 	for spawn in wave.get("spawns", []):
-		var enemy_id: String = spawn["enemy"]
-		var count: int = spawn["count"]
-		var interval: float = spawn.get("interval", 0.8)
-		var path_id: String = spawn.get("path", "A")
-		var enemy_level: int = int(wave.get("enemy_level", battle_state.current_level_enemy_avg()))
+		var enemy_id: String = str(spawn.get("enemy", "scout"))
+		var count: int = maxi(0, int(spawn.get("count", 0)))
+		var interval: float = maxf(0.01, float(spawn.get("interval", 0.8)))
+		var path_id: String = str(spawn.get("path", "A"))
+		# 同一路线的多个 spawn 段应当接续，而不是互相覆盖。
+		var path_elapsed: float = 0.0
+		for existing in events:
+			if str(existing.get("path", "")) == path_id:
+				path_elapsed = maxf(path_elapsed, float(existing.get("at", 0.0)) + interval)
 		for i in count:
-			await get_tree().create_timer(interval / maxf(battle_state.game_speed, 0.01)).timeout
+			events.append({
+				"at": path_elapsed + float(i) * interval,
+				"order": stream_order,
+				"enemy": enemy_id,
+				"path": path_id,
+				"enemy_level": enemy_level,
+			})
+		stream_order += 1
+	events.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var at_a: float = float(a.get("at", 0.0))
+		var at_b: float = float(b.get("at", 0.0))
+		if is_equal_approx(at_a, at_b):
+			return int(a.get("order", 0)) < int(b.get("order", 0))
+		return at_a < at_b
+	)
+
+	var elapsed: float = 0.0
+	for event in events:
+		var wait_time: float = maxf(0.0, float(event.get("at", 0.0)) - elapsed)
+		if wait_time > 0.0:
+			await get_tree().create_timer(wait_time).timeout
+		elapsed = float(event.get("at", elapsed))
+		if battle_state == null or not is_instance_valid(self):
+			return
+		if battle_state.is_paused:
+			await _wait_unpaused()
+		var cap: int = int(GameData.config.get("max_enemies_on_screen", 50))
+		while living_enemy_count() >= cap:
+			await get_tree().process_frame
 			if battle_state == null or not is_instance_valid(self):
 				return
 			if battle_state.is_paused:
 				await _wait_unpaused()
-			var cap: int = int(GameData.config.get("max_enemies_on_screen", 50))
-			while living_enemy_count() >= cap:
-				await get_tree().process_frame
-				if battle_state == null or not is_instance_valid(self):
-					return
-				if battle_state.is_paused:
-					await _wait_unpaused()
-			_enemies_alive += 1
-			spawn_enemy.emit(enemy_id, path_id, enemy_level)
+		_enemies_alive += 1
+		spawn_enemy.emit(
+			str(event.get("enemy", "scout")),
+			str(event.get("path", "A")),
+			int(event.get("enemy_level", enemy_level)),
+		)
 	_spawning = false
 	_spawn_complete = true
 	_try_clear_wave()
@@ -122,7 +156,7 @@ func _on_wave_cleared() -> void:
 	if battle_state.current_wave >= waves.size():
 		_finish_level_if_clear()
 	else:
-		var wait: float = float(GameData.config.get("wave_interval_seconds", 8)) / maxf(battle_state.game_speed, 0.01)
+		var wait: float = float(GameData.config.get("wave_interval_seconds", 8))
 		await get_tree().create_timer(wait).timeout
 		_clearing = false
 		start_next_wave()

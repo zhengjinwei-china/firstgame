@@ -21,12 +21,22 @@ var _moved: bool = false
 var _velocity: float = 0.0
 var _snap_tween: Tween
 var _focused_id: int = 0
+var _route_line: Line2D
 
 
 func _ready() -> void:
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	resized.connect(_layout_cards)
+	_route_line = Line2D.new()
+	_route_line.name = "RouteTexture"
+	_route_line.width = 18.0
+	_route_line.texture = GameArt.map_tex("path_neon")
+	_route_line.texture_mode = Line2D.LINE_TEXTURE_TILE
+	_route_line.default_color = Color(1, 0.82, 0.42, 0.82)
+	_route_line.z_index = -1
+	_route_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_route_line)
 
 
 func set_cards(cards: Array[ChapterCard]) -> void:
@@ -244,23 +254,11 @@ func _layout_cards() -> void:
 		var fade: float = _edge_fade(target.y)
 		card.modulate.a *= fade
 		card.z_index = int(30.0 - absf(signed) * 10.0)
-	queue_redraw()
+		if _route_line:
+			_route_line.points = PackedVector2Array(_cards.map(func(card: ChapterCard) -> Vector2: return _visual_planet(card)))
 	var nidx: int = _nearest_index()
 	if nidx >= 0:
 		var fid: int = _cards[nidx].chapter_id
 		if fid != _focused_id:
 			_focused_id = fid
 			chapter_focused.emit(fid)
-
-
-func _draw() -> void:
-	if _cards.size() < 2:
-		return
-	var pts: PackedVector2Array = PackedVector2Array()
-	for card in _cards:
-		if card.modulate.a < 0.06:
-			continue
-		pts.append(_visual_planet(card))
-	if pts.size() < 2:
-		return
-	MapHud.draw_glow_path(self, pts, Color(1.0, 0.72, 0.28, 1))
