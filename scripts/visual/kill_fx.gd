@@ -28,7 +28,7 @@ func setup(enemy_id: String) -> void:
 			_color = Color("#63B3ED")
 		"hornet", "moth", "bomber":
 			_color = Color("#F97316")
-		"boss":
+		"boss", "boss_warden", "boss_siren", "boss_colossus", "boss_swarmcore", "boss_singularity":
 			_color = Color("#FC8181")
 			_max_life = 0.85
 		_:
@@ -36,7 +36,8 @@ func setup(enemy_id: String) -> void:
 	_life = _max_life
 	_bits.clear()
 	_shards.clear()
-	var n := 10 if enemy_id != "boss" else 18
+	var is_boss := CombatStats.is_boss_enemy(enemy_id)
+	var n := 10 if not is_boss else 18
 	for i in n:
 		var ang := randf() * TAU
 		var spd := randf_range(70.0, 220.0)
@@ -45,7 +46,7 @@ func setup(enemy_id: String) -> void:
 			"v": Vector2(cos(ang), sin(ang)) * spd,
 			"r": randf_range(1.8, 4.8),
 		})
-	var sn := 5 if enemy_id != "boss" else 9
+	var sn := 5 if not is_boss else 9
 	for i in sn:
 		var ang := randf() * TAU
 		_shards.append({

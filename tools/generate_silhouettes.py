@@ -14,8 +14,8 @@ SIZE = 512
 FILL = (18, 24, 38, 255)
 OUTLINE = (0, 229, 255, 210)
 
-TOWER_IDS = ["pulse", "hammer", "prism", "gravity", "mine", "relay", "ossuary", "arcanist", "wyrm", "lich"]
-ENEMY_IDS = ["scout", "armor", "splitter", "shield", "boss", "skitter", "bulwark", "hornet", "moth", "bomber"]
+TOWER_IDS = ["pulse", "hammer", "prism", "gravity", "mine", "relay", "arc", "bastion", "tempest", "frostline", "chrono", "ossuary", "arcanist", "wyrm", "lich"]
+ENEMY_IDS = ["scout", "armor", "splitter", "shield", "boss", "skitter", "bulwark", "hornet", "moth", "bomber", "volt_mite", "razorback", "crystal_guard", "broodling", "phase_wisp", "sunskipper", "null_drone", "siege_crawler", "repair_beetle", "mirror_hydra", "boss_warden", "boss_siren", "boss_colossus", "boss_swarmcore", "boss_singularity"]
 
 
 def to_silhouette(src: Image.Image) -> Image.Image:

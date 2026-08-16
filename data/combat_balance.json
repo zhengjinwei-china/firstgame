@@ -792,6 +792,368 @@
           }
         }
       }
+    },
+    {
+      "id": "arc",
+      "name": "弧光线圈",
+      "build_cost": 185,
+      "hits_flying": true,
+      "prefer_flying": true,
+      "range_cells": 1.8,
+      "hp": 96,
+      "defense": 1,
+      "level_1": {
+        "attack": 16.0,
+        "attack_speed": 3.6,
+        "crit_rate": 0.06,
+        "crit_damage": 1.6,
+        "max_targets": 2,
+        "aoe_range_cells": 0.0,
+        "split_shots": 2
+      },
+      "branches": {
+        "chain": {
+          "name": "多节点",
+          "tip": "电弧跳得更远",
+          "level_2": {
+            "attack": 19.0,
+            "attack_speed": 3.8,
+            "crit_rate": 0.08,
+            "crit_damage": 1.7,
+            "max_targets": 4,
+            "aoe_range_cells": 0.0,
+            "split_shots": 4,
+            "range_bonus_cells": 0.15,
+            "buff_nearby": 0.0
+          },
+          "level_3": {
+            "attack": 25.0,
+            "attack_speed": 4.1,
+            "crit_rate": 0.1,
+            "crit_damage": 1.9,
+            "max_targets": 5,
+            "aoe_range_cells": 0.3,
+            "split_shots": 5,
+            "range_bonus_cells": 0.3,
+            "buff_nearby": 0.0
+          }
+        },
+        "overload": {
+          "name": "过载",
+          "tip": "电弧更疼但更慢",
+          "level_2": {
+            "attack": 26.0,
+            "attack_speed": 2.7,
+            "crit_rate": 0.16,
+            "crit_damage": 2.0,
+            "max_targets": 2,
+            "aoe_range_cells": 0.0,
+            "split_shots": 2,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0
+          },
+          "level_3": {
+            "attack": 39.0,
+            "attack_speed": 3.0,
+            "crit_rate": 0.22,
+            "crit_damage": 2.3,
+            "max_targets": 3,
+            "aoe_range_cells": 0.6,
+            "split_shots": 3,
+            "range_bonus_cells": 0.15,
+            "buff_nearby": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "bastion",
+      "name": "堡垒炮",
+      "build_cost": 225,
+      "hits_flying": false,
+      "range_cells": 2.35,
+      "hp": 145,
+      "defense": 3,
+      "level_1": {
+        "attack": 58.0,
+        "attack_speed": 0.62,
+        "crit_rate": 0.1,
+        "crit_damage": 1.9,
+        "max_targets": 1,
+        "aoe_range_cells": 0.0,
+        "armor_pierce": 0.15
+      },
+      "branches": {
+        "pierce": {
+          "name": "穿甲芯",
+          "tip": "打穿重甲",
+          "level_2": {
+            "attack": 72.0,
+            "attack_speed": 0.66,
+            "crit_rate": 0.12,
+            "crit_damage": 2.1,
+            "max_targets": 1,
+            "aoe_range_cells": 0.0,
+            "armor_pierce": 0.42,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0
+          },
+          "level_3": {
+            "attack": 94.0,
+            "attack_speed": 0.72,
+            "crit_rate": 0.16,
+            "crit_damage": 2.35,
+            "max_targets": 1,
+            "aoe_range_cells": 0.5,
+            "armor_pierce": 0.62,
+            "range_bonus_cells": 0.2,
+            "buff_nearby": 0.0
+          }
+        },
+        "impact": {
+          "name": "震荡弹",
+          "tip": "命中溅射减速",
+          "level_2": {
+            "attack": 62.0,
+            "attack_speed": 0.58,
+            "crit_rate": 0.08,
+            "crit_damage": 1.85,
+            "max_targets": 2,
+            "aoe_range_cells": 1.3,
+            "slow_on_hit": 0.16,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0
+          },
+          "level_3": {
+            "attack": 82.0,
+            "attack_speed": 0.64,
+            "crit_rate": 0.11,
+            "crit_damage": 2.05,
+            "max_targets": 3,
+            "aoe_range_cells": 1.7,
+            "slow_on_hit": 0.24,
+            "range_bonus_cells": 0.15,
+            "buff_nearby": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "tempest",
+      "name": "风暴塔",
+      "build_cost": 215,
+      "hits_flying": true,
+      "prefer_flying": true,
+      "range_cells": 2.0,
+      "hp": 105,
+      "defense": 1,
+      "level_1": {
+        "attack": 34.0,
+        "attack_speed": 1.05,
+        "crit_rate": 0.06,
+        "crit_damage": 1.7,
+        "max_targets": 8,
+        "aoe_range_cells": 1.9,
+        "slow_on_hit": 0.08
+      },
+      "branches": {
+        "cloud": {
+          "name": "雷云",
+          "tip": "范围更大",
+          "level_2": {
+            "attack": 39.0,
+            "attack_speed": 1.12,
+            "crit_rate": 0.08,
+            "crit_damage": 1.8,
+            "max_targets": 10,
+            "aoe_range_cells": 2.3,
+            "slow_on_hit": 0.12,
+            "range_bonus_cells": 0.15,
+            "buff_nearby": 0.0
+          },
+          "level_3": {
+            "attack": 52.0,
+            "attack_speed": 1.2,
+            "crit_rate": 0.12,
+            "crit_damage": 2.0,
+            "max_targets": 12,
+            "aoe_range_cells": 2.8,
+            "slow_on_hit": 0.2,
+            "range_bonus_cells": 0.3,
+            "buff_nearby": 0.0
+          }
+        },
+        "lance": {
+          "name": "雷矛",
+          "tip": "集中打穿目标",
+          "level_2": {
+            "attack": 52.0,
+            "attack_speed": 0.78,
+            "crit_rate": 0.12,
+            "crit_damage": 2.0,
+            "max_targets": 4,
+            "aoe_range_cells": 1.1,
+            "slow_on_hit": 0.06,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0
+          },
+          "level_3": {
+            "attack": 76.0,
+            "attack_speed": 0.84,
+            "crit_rate": 0.18,
+            "crit_damage": 2.3,
+            "max_targets": 5,
+            "aoe_range_cells": 1.4,
+            "slow_on_hit": 0.1,
+            "range_bonus_cells": 0.2,
+            "buff_nearby": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "frostline",
+      "name": "冻结棱枪",
+      "build_cost": 195,
+      "hits_flying": true,
+      "range_cells": 2.1,
+      "hp": 100,
+      "defense": 0,
+      "level_1": {
+        "attack": 13.0,
+        "attack_speed": 3.8,
+        "crit_rate": 0.03,
+        "crit_damage": 1.5,
+        "max_targets": 2,
+        "aoe_range_cells": 0.0,
+        "slow_on_hit": 0.42,
+        "shield_pierce": 0.15
+      },
+      "branches": {
+        "field": {
+          "name": "冰幕",
+          "tip": "减速覆盖更多目标",
+          "level_2": {
+            "attack": 16.0,
+            "attack_speed": 4.0,
+            "crit_rate": 0.05,
+            "crit_damage": 1.6,
+            "max_targets": 4,
+            "aoe_range_cells": 0.4,
+            "slow_on_hit": 0.48,
+            "range_bonus_cells": 0.15,
+            "buff_nearby": 0.0
+          },
+          "level_3": {
+            "attack": 23.0,
+            "attack_speed": 4.4,
+            "crit_rate": 0.08,
+            "crit_damage": 1.8,
+            "max_targets": 6,
+            "aoe_range_cells": 0.8,
+            "slow_on_hit": 0.58,
+            "range_bonus_cells": 0.3,
+            "buff_nearby": 0.0
+          }
+        },
+        "shard": {
+          "name": "棱刺",
+          "tip": "减速同时破盾",
+          "level_2": {
+            "attack": 22.0,
+            "attack_speed": 2.9,
+            "crit_rate": 0.1,
+            "crit_damage": 1.9,
+            "max_targets": 2,
+            "aoe_range_cells": 0.0,
+            "slow_on_hit": 0.58,
+            "shield_pierce": 0.42,
+            "range_bonus_cells": 0.0,
+            "buff_nearby": 0.0
+          },
+          "level_3": {
+            "attack": 34.0,
+            "attack_speed": 3.2,
+            "crit_rate": 0.14,
+            "crit_damage": 2.1,
+            "max_targets": 3,
+            "aoe_range_cells": 0.45,
+            "slow_on_hit": 0.62,
+            "shield_pierce": 0.68,
+            "range_bonus_cells": 0.15,
+            "buff_nearby": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "chrono",
+      "name": "时序中继",
+      "build_cost": 205,
+      "hits_flying": true,
+      "range_cells": 1.5,
+      "hp": 88,
+      "defense": 0,
+      "level_1": {
+        "attack": 0.0,
+        "attack_speed": 0.0,
+        "crit_rate": 0.0,
+        "crit_damage": 1.0,
+        "max_targets": 0,
+        "aoe_range_cells": 0.0,
+        "buff_nearby": 0.24,
+        "range_bonus_cells": 0.15
+      },
+      "branches": {
+        "haste": {
+          "name": "加速场",
+          "tip": "邻塔射速更高",
+          "level_2": {
+            "attack": 0.0,
+            "attack_speed": 0.0,
+            "crit_rate": 0.0,
+            "crit_damage": 1.0,
+            "max_targets": 0,
+            "aoe_range_cells": 0.0,
+            "buff_nearby": 0.32,
+            "range_bonus_cells": 0.2
+          },
+          "level_3": {
+            "attack": 0.0,
+            "attack_speed": 0.0,
+            "crit_rate": 0.0,
+            "crit_damage": 1.0,
+            "max_targets": 0,
+            "aoe_range_cells": 0.0,
+            "buff_nearby": 0.42,
+            "range_bonus_cells": 0.3
+          }
+        },
+        "refraction": {
+          "name": "折射场",
+          "tip": "邻塔射程更远",
+          "level_2": {
+            "attack": 0.0,
+            "attack_speed": 0.0,
+            "crit_rate": 0.0,
+            "crit_damage": 1.0,
+            "max_targets": 0,
+            "aoe_range_cells": 0.0,
+            "buff_nearby": 0.2,
+            "range_bonus_cells": 0.55
+          },
+          "level_3": {
+            "attack": 0.0,
+            "attack_speed": 0.0,
+            "crit_rate": 0.0,
+            "crit_damage": 1.0,
+            "max_targets": 0,
+            "aoe_range_cells": 0.0,
+            "buff_nearby": 0.18,
+            "range_bonus_cells": 0.9
+          }
+        }
+      }
     }
   ],
   "enemies": [
@@ -918,6 +1280,263 @@
       "gold_drop": 28,
       "leak_damage": 2,
       "is_flying": true
+    },
+    {
+      "id": "volt_mite",
+      "name": "电弧蚁",
+      "hp": 28,
+      "attack": 2,
+      "defense": 0,
+      "move_speed": 2.8,
+      "gold_drop": 14,
+      "leak_damage": 1
+    },
+    {
+      "id": "razorback",
+      "name": "刃甲兽",
+      "hp": 150,
+      "attack": 5,
+      "defense": 6,
+      "move_speed": 0.86,
+      "gold_drop": 36,
+      "leak_damage": 1
+    },
+    {
+      "id": "crystal_guard",
+      "name": "晶盾卫",
+      "hp": 112,
+      "attack": 4,
+      "defense": 2,
+      "move_speed": 1.0,
+      "gold_drop": 32,
+      "leak_damage": 1,
+      "shield_hp": 72
+    },
+    {
+      "id": "broodling",
+      "name": "孵化体",
+      "hp": 64,
+      "attack": 3,
+      "defense": 1,
+      "move_speed": 1.48,
+      "gold_drop": 22,
+      "leak_damage": 1,
+      "split_count": 3,
+      "split_id": "volt_mite",
+      "split_hp_ratio": 0.24
+    },
+    {
+      "id": "phase_wisp",
+      "name": "相位幽灵",
+      "hp": 46,
+      "attack": 3,
+      "defense": 0,
+      "move_speed": 2.35,
+      "gold_drop": 22,
+      "leak_damage": 1,
+      "is_flying": true
+    },
+    {
+      "id": "sunskipper",
+      "name": "日帆艇",
+      "hp": 70,
+      "attack": 4,
+      "defense": 1,
+      "move_speed": 1.82,
+      "gold_drop": 28,
+      "leak_damage": 1,
+      "shield_hp": 34,
+      "is_flying": true
+    },
+    {
+      "id": "null_drone",
+      "name": "湮灭无人机",
+      "hp": 108,
+      "attack": 5,
+      "defense": 3,
+      "move_speed": 1.26,
+      "gold_drop": 36,
+      "leak_damage": 2,
+      "is_flying": true
+    },
+    {
+      "id": "siege_crawler",
+      "name": "攻城爬兽",
+      "hp": 270,
+      "attack": 7,
+      "defense": 10,
+      "move_speed": 0.56,
+      "gold_drop": 52,
+      "leak_damage": 2
+    },
+    {
+      "id": "repair_beetle",
+      "name": "修复甲虫",
+      "hp": 98,
+      "attack": 4,
+      "defense": 2,
+      "move_speed": 1.06,
+      "gold_drop": 30,
+      "leak_damage": 1,
+      "shield_hp": 38
+    },
+    {
+      "id": "mirror_hydra",
+      "name": "镜像多头兽",
+      "hp": 138,
+      "attack": 5,
+      "defense": 4,
+      "move_speed": 1.12,
+      "gold_drop": 40,
+      "leak_damage": 1,
+      "split_count": 2,
+      "split_id": "volt_mite",
+      "split_hp_ratio": 0.35
+    },
+    {
+      "id": "boss_warden",
+      "name": "轨道监守者",
+      "hp": 800,
+      "attack": 14,
+      "defense": 8,
+      "move_speed": 0.66,
+      "gold_drop": 145,
+      "leak_damage": 3,
+      "is_boss": true,
+      "phases": [
+        {
+          "hp_threshold": 0.7,
+          "summon_id": "razorback",
+          "summon_count": 2
+        },
+        {
+          "hp_threshold": 0.4,
+          "shield_hp": 220,
+          "speed_modifier": -0.12
+        },
+        {
+          "hp_threshold": 0.18,
+          "speed_modifier": 0.45,
+          "summon_id": "volt_mite",
+          "summon_count": 6
+        }
+      ]
+    },
+    {
+      "id": "boss_siren",
+      "name": "虚空歌姬",
+      "hp": 800,
+      "attack": 13,
+      "defense": 7,
+      "move_speed": 0.82,
+      "gold_drop": 165,
+      "leak_damage": 3,
+      "is_boss": true,
+      "phases": [
+        {
+          "hp_threshold": 0.74,
+          "summon_id": "phase_wisp",
+          "summon_count": 4
+        },
+        {
+          "hp_threshold": 0.48,
+          "shield_hp": 300,
+          "speed_modifier": -0.18
+        },
+        {
+          "hp_threshold": 0.2,
+          "speed_modifier": 0.32,
+          "summon_id": "sunskipper",
+          "summon_count": 4
+        }
+      ]
+    },
+    {
+      "id": "boss_colossus",
+      "name": "恒星巨像",
+      "hp": 1800,
+      "attack": 16,
+      "defense": 12,
+      "move_speed": 0.52,
+      "gold_drop": 190,
+      "leak_damage": 3,
+      "is_boss": true,
+      "phases": [
+        {
+          "hp_threshold": 0.7,
+          "summon_id": "siege_crawler",
+          "summon_count": 2
+        },
+        {
+          "hp_threshold": 0.42,
+          "shield_hp": 420,
+          "speed_modifier": -0.22
+        },
+        {
+          "hp_threshold": 0.17,
+          "speed_modifier": 0.38,
+          "summon_id": "repair_beetle",
+          "summon_count": 4
+        }
+      ]
+    },
+    {
+      "id": "boss_swarmcore",
+      "name": "群巢核心",
+      "hp": 1950,
+      "attack": 15,
+      "defense": 9,
+      "move_speed": 0.9,
+      "gold_drop": 210,
+      "leak_damage": 3,
+      "is_boss": true,
+      "phases": [
+        {
+          "hp_threshold": 0.76,
+          "summon_id": "broodling",
+          "summon_count": 3
+        },
+        {
+          "hp_threshold": 0.46,
+          "shield_hp": 260,
+          "speed_modifier": -0.1
+        },
+        {
+          "hp_threshold": 0.2,
+          "speed_modifier": 0.55,
+          "summon_id": "broodling",
+          "summon_count": 5
+        }
+      ]
+    },
+    {
+      "id": "boss_singularity",
+      "name": "奇点王座",
+      "hp": 2200,
+      "attack": 19,
+      "defense": 14,
+      "move_speed": 0.62,
+      "gold_drop": 250,
+      "leak_damage": 3,
+      "is_boss": true,
+      "phases": [
+        {
+          "hp_threshold": 0.72,
+          "summon_id": "null_drone",
+          "summon_count": 3
+        },
+        {
+          "hp_threshold": 0.44,
+          "shield_hp": 520,
+          "speed_modifier": -0.2
+        },
+        {
+          "hp_threshold": 0.16,
+          "speed_modifier": 0.5,
+          "summon_id": "phase_wisp",
+          "summon_count": 8
+        }
+      ]
     }
   ],
   "levels": [
@@ -958,7 +1577,7 @@
       "wave_count": 3,
       "spawn_port_count": 2,
       "enemy_avg_level": 2,
-      "hp_scale": 1.954,
+      "hp_scale": 1.879,
       "energy_start": 218
     },
     {
@@ -968,7 +1587,7 @@
       "wave_count": 4,
       "spawn_port_count": 3,
       "enemy_avg_level": 3,
-      "hp_scale": 4.038,
+      "hp_scale": 5.293,
       "energy_start": 230
     },
     {
@@ -1018,7 +1637,7 @@
       "wave_count": 4,
       "spawn_port_count": 3,
       "enemy_avg_level": 5,
-      "hp_scale": 4.157,
+      "hp_scale": 4.759,
       "energy_start": 238
     },
     {
@@ -1038,7 +1657,7 @@
       "wave_count": 5,
       "spawn_port_count": 3,
       "enemy_avg_level": 6,
-      "hp_scale": 2.673,
+      "hp_scale": 2.546,
       "energy_start": 248
     },
     {
@@ -1048,7 +1667,7 @@
       "wave_count": 6,
       "spawn_port_count": 3,
       "enemy_avg_level": 7,
-      "hp_scale": 2.461,
+      "hp_scale": 2.344,
       "energy_start": 252
     },
     {
@@ -1058,7 +1677,7 @@
       "wave_count": 6,
       "spawn_port_count": 3,
       "enemy_avg_level": 7,
-      "hp_scale": 2.489,
+      "hp_scale": 2.37,
       "energy_start": 256
     },
     {
@@ -1078,7 +1697,7 @@
       "wave_count": 6,
       "spawn_port_count": 3,
       "enemy_avg_level": 8,
-      "hp_scale": 2.475,
+      "hp_scale": 2.2,
       "energy_start": 264
     },
     {
@@ -1088,7 +1707,7 @@
       "wave_count": 7,
       "spawn_port_count": 3,
       "enemy_avg_level": 9,
-      "hp_scale": 2.515,
+      "hp_scale": 2.325,
       "energy_start": 268
     },
     {
@@ -1098,7 +1717,7 @@
       "wave_count": 7,
       "spawn_port_count": 3,
       "enemy_avg_level": 9,
-      "hp_scale": 2.756,
+      "hp_scale": 2.45,
       "energy_start": 272
     },
     {
@@ -1108,7 +1727,7 @@
       "wave_count": 7,
       "spawn_port_count": 3,
       "enemy_avg_level": 10,
-      "hp_scale": 2.678,
+      "hp_scale": 2.575,
       "energy_start": 276
     },
     {
@@ -1118,7 +1737,7 @@
       "wave_count": 5,
       "spawn_port_count": 3,
       "enemy_avg_level": 10,
-      "hp_scale": 3.227,
+      "hp_scale": 2.497,
       "energy_start": 254
     },
     {
@@ -1128,7 +1747,7 @@
       "wave_count": 8,
       "spawn_port_count": 3,
       "enemy_avg_level": 11,
-      "hp_scale": 2.363,
+      "hp_scale": 2.126,
       "energy_start": 284
     },
     {
@@ -1138,7 +1757,7 @@
       "wave_count": 8,
       "spawn_port_count": 3,
       "enemy_avg_level": 11,
-      "hp_scale": 2.475,
+      "hp_scale": 2.005,
       "energy_start": 288
     },
     {
@@ -1148,7 +1767,7 @@
       "wave_count": 8,
       "spawn_port_count": 3,
       "enemy_avg_level": 12,
-      "hp_scale": 2.329,
+      "hp_scale": 1.886,
       "energy_start": 292
     },
     {
@@ -1158,7 +1777,7 @@
       "wave_count": 8,
       "spawn_port_count": 3,
       "enemy_avg_level": 12,
-      "hp_scale": 2.43,
+      "hp_scale": 1.968,
       "energy_start": 296
     },
     {
@@ -1168,7 +1787,7 @@
       "wave_count": 5,
       "spawn_port_count": 3,
       "enemy_avg_level": 13,
-      "hp_scale": 3.118,
+      "hp_scale": 2.413,
       "energy_start": 262
     },
     {
@@ -1178,7 +1797,7 @@
       "wave_count": 9,
       "spawn_port_count": 3,
       "enemy_avg_level": 13,
-      "hp_scale": 2.001,
+      "hp_scale": 1.621,
       "energy_start": 304
     },
     {
@@ -1188,7 +1807,7 @@
       "wave_count": 9,
       "spawn_port_count": 3,
       "enemy_avg_level": 14,
-      "hp_scale": 1.875,
+      "hp_scale": 1.687,
       "energy_start": 308
     },
     {
@@ -1198,7 +1817,7 @@
       "wave_count": 9,
       "spawn_port_count": 3,
       "enemy_avg_level": 14,
-      "hp_scale": 1.754,
+      "hp_scale": 1.578,
       "energy_start": 312
     },
     {
@@ -1208,7 +1827,7 @@
       "wave_count": 9,
       "spawn_port_count": 3,
       "enemy_avg_level": 14,
-      "hp_scale": 1.82,
+      "hp_scale": 1.474,
       "energy_start": 316
     },
     {
@@ -1218,7 +1837,7 @@
       "wave_count": 5,
       "spawn_port_count": 3,
       "enemy_avg_level": 14,
-      "hp_scale": 2.531,
+      "hp_scale": 2.062,
       "energy_start": 270
     }
   ]

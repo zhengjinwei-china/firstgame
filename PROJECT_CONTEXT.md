@@ -164,7 +164,7 @@ firstgame/
 
 ## 7. 塔与怪（概要）
 
-### 塔（6 基础 + 4 星骸，各 2 升级分支）
+### 塔（11 普通 + 4 星骸，各 2 升级分支）
 
 初始：pulse / hammer / prism。第 4/7/9 关解锁 gravity / mine / relay。星骸：ossuary / arcanist / wyrm / lich（碎片兑换）。
 
@@ -172,11 +172,19 @@ firstgame/
 
 **硬编码**：邻塔加成/加射程判定距离 **2.2 格**（`tower_unit.gd`，非 json 的 `buff_range`）。
 
-### 怪（10 种，无隐身）
+### 怪（25 种，无隐身）
 
 scout, skitter, armor, shield, splitter, hornet, moth, bulwark, bomber, boss。
 
 飞行单位 `is_flying: true` — 大炮/炸弹打不到。索敌用 `get_progress_ratio()`。
+
+### 内容扩展（2026-08）
+
+新增普通怪：`volt_mite`、`razorback`、`crystal_guard`、`broodling`、`phase_wisp`、`sunskipper`、`null_drone`、`siege_crawler`、`repair_beetle`、`mirror_hydra`。其中分裂怪通过 `split_id` 指定分身类型；Boss 通过 `is_boss` 统一接入阶段、漏怪即败和噩梦倍率。
+
+新增 Boss：`boss_warden`、`boss_siren`、`boss_colossus`、`boss_swarmcore`、`boss_singularity`，分别在第 5/10/15/20/25（第 30 关复用终焉首领）关登场。
+
+新增后期普通塔：`arc`（11 关）、`bastion`（14 关）、`tempest`（17 关）、`frostline`（20 关）、`chrono`（23 关）。每座塔都有两个分支和 1/2/3 级 PNG 头部贴图，数值仍只写在 `data/combat_balance.json`。
 
 ---
 

@@ -58,5 +58,95 @@
     "name": "轰炸蜂",
     "short_tip": "飞行重击",
     "description": "飞行单位，漏进基地伤害更高。优先用对空火力截住。"
+  },
+  {
+    "id": "volt_mite",
+    "name": "电弧蚁",
+    "short_tip": "快而脆，贴脸成群",
+    "description": "携带失控电荷的快行单位，单只不强，但会用数量逼塔转火。"
+  },
+  {
+    "id": "razorback",
+    "name": "刃甲兽",
+    "short_tip": "中速厚甲",
+    "description": "背部装甲像锯齿一样层层叠起，适合用大炮或破甲塔处理。"
+  },
+  {
+    "id": "crystal_guard",
+    "name": "晶盾卫",
+    "short_tip": "厚盾慢行",
+    "description": "晶体护盾能吸收大量伤害，先用激光削盾，再用重炮收尾。"
+  },
+  {
+    "id": "broodling",
+    "name": "孵化体",
+    "short_tip": "死后裂成三只",
+    "description": "被击毁时会裂出三只电弧蚁，不能只看本体血量。"
+  },
+  {
+    "id": "phase_wisp",
+    "name": "相位幽灵",
+    "short_tip": "高速飞行",
+    "description": "在航道外侧短暂相位跃迁，只有对空塔能稳定锁定。"
+  },
+  {
+    "id": "sunskipper",
+    "name": "日帆艇",
+    "short_tip": "带护盾的飞行怪",
+    "description": "展开太阳帆吸收第一轮火力，护盾消失后速度会暴露弱点。"
+  },
+  {
+    "id": "null_drone",
+    "name": "湮灭无人机",
+    "short_tip": "飞行重装，漏伤高",
+    "description": "自带短程湮灭炮，漏进基地会造成 2 点船体伤害。"
+  },
+  {
+    "id": "siege_crawler",
+    "name": "攻城爬兽",
+    "short_tip": "极慢极厚",
+    "description": "移动缓慢但装甲惊人，拖着整条路线的火力时间。"
+  },
+  {
+    "id": "repair_beetle",
+    "name": "修复甲虫",
+    "short_tip": "带备用护盾",
+    "description": "背着维修电池的中型单位，护盾使它比同血量怪更难快速击杀。"
+  },
+  {
+    "id": "mirror_hydra",
+    "name": "镜像多头兽",
+    "short_tip": "死后裂出分身",
+    "description": "核心破裂后会复制出两只电弧蚁，适合用范围伤害提前压低分身。"
+  },
+  {
+    "id": "boss_warden",
+    "name": "轨道监守者",
+    "short_tip": "召唤护卫，残血加速",
+    "description": "第一座轨道闸门的守门首领，会召唤刃甲兽并在残血时冲刺。"
+  },
+  {
+    "id": "boss_siren",
+    "name": "虚空歌姬",
+    "short_tip": "飞行召唤，反复补盾",
+    "description": "用共振脉冲召唤相位幽灵，进入低血阶段后会不断补起护盾。"
+  },
+  {
+    "id": "boss_colossus",
+    "name": "恒星巨像",
+    "short_tip": "超重装，护盾爆发",
+    "description": "由恒星采掘舰改造而成，召唤攻城爬兽并靠厚甲拖垮防线。"
+  },
+  {
+    "id": "boss_swarmcore",
+    "name": "群巢核心",
+    "short_tip": "分裂召唤，末段狂奔",
+    "description": "会把自身的巢核碎片投射成孵化体，末段同时提高移速与召唤频率。"
+  },
+  {
+    "id": "boss_singularity",
+    "name": "奇点王座",
+    "short_tip": "终焉首领，多阶段",
+    "description": "压缩航道的奇点实体，补盾、召唤无人机并在最后阶段急速逼近基地。"
   }
 ]

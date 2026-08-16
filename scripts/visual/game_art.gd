@@ -113,7 +113,7 @@ static func draw_enemy_silhouette(canvas: CanvasItem, enemy_id: String, center: 
 	var t := enemy_silhouette_tex(enemy_id)
 	if t != null:
 		var s := size
-		if enemy_id == "boss":
+		if CombatStats.is_boss_enemy(enemy_id):
 			s = size * 1.55
 		draw_texture_centered(canvas, t, center, Vector2(s, s))
 
@@ -168,7 +168,7 @@ static func draw_enemy(canvas: CanvasItem, enemy_id: String, center: Vector2 = V
 	var t := enemy_tex(enemy_id)
 	if t != null:
 		var s := size
-		if enemy_id == "boss":
+		if CombatStats.is_boss_enemy(enemy_id):
 			s = size * 1.55
 		draw_texture_centered(canvas, t, center, Vector2(s, s), mod)
 		return

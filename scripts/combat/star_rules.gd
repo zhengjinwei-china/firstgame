@@ -26,7 +26,7 @@ static func from_hull(hull: int, hull_max: int = 10) -> int:
 
 ## Boss 漏进终点直接失败，不按船体给 1 星。
 static func leak_is_instant_defeat(enemy_id: String) -> bool:
-	return enemy_id == "boss"
+	return CombatStats.is_boss_enemy(enemy_id)
 
 
 static func fragment_reward(nightmare: bool) -> int:
@@ -37,14 +37,14 @@ static func fragment_reward(nightmare: bool) -> int:
 
 static func nightmare_hp_mult(enemy_id: String) -> float:
 	var n := nightmare_cfg()
-	if enemy_id == "boss":
+	if CombatStats.is_boss_enemy(enemy_id):
 		return float(n.get("boss_hp_mult", n.get("hp_mult", 1.28)))
 	return float(n.get("hp_mult", 1.28))
 
 
 static func nightmare_speed_mult(enemy_id: String) -> float:
 	var n := nightmare_cfg()
-	if enemy_id == "boss":
+	if CombatStats.is_boss_enemy(enemy_id):
 		return float(n.get("boss_speed_mult", n.get("speed_mult", 1.10)))
 	return float(n.get("speed_mult", 1.10))
 

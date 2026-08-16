@@ -67,11 +67,11 @@ def expected_tech(level_id: int) -> dict:
         tech[key] += val
     return tech
 
-TOWER_COST = {"pulse": 80, "hammer": 155, "prism": 100, "gravity": 110, "mine": 160, "relay": 120}
-TOWER_DPS = {"pulse": 40.0, "hammer": 22.0, "prism": 40.0, "gravity": 4.8, "mine": 16.5, "relay": 0.0}
-AIR_TOWERS = {"pulse", "prism", "gravity"}
+TOWER_COST = {"pulse": 80, "hammer": 155, "prism": 100, "gravity": 110, "mine": 160, "relay": 120, "arc": 185, "bastion": 225, "tempest": 215, "frostline": 195, "chrono": 205}
+TOWER_DPS = {"pulse": 40.0, "hammer": 22.0, "prism": 40.0, "gravity": 4.8, "mine": 16.5, "relay": 0.0, "arc": 58.0, "bastion": 38.0, "tempest": 57.0, "frostline": 42.0, "chrono": 0.0}
+AIR_TOWERS = {"pulse", "prism", "gravity", "arc", "tempest", "frostline"}
 # 对 Boss 的有效 DPS 系数（破甲/高伤）
-BOSS_DPS_FACTOR = {"pulse": 0.35, "hammer": 1.15, "prism": 0.4, "gravity": 0.15, "mine": 0.7, "relay": 0.0}
+BOSS_DPS_FACTOR = {"pulse": 0.35, "hammer": 1.15, "prism": 0.4, "gravity": 0.15, "mine": 0.7, "relay": 0.0, "arc": 0.55, "bastion": 1.18, "tempest": 0.75, "frostline": 0.35, "chrono": 0.0}
 
 ENEMY_BASE = {
     "scout": {"hp": 32, "def": 0, "speed": 2.0, "gold": 16, "leak": 1, "shield": 0, "split": 0},
@@ -84,7 +84,28 @@ ENEMY_BASE = {
     "hornet": {"hp": 38, "def": 0, "speed": 2.15, "gold": 18, "leak": 1, "shield": 0, "split": 0, "flying": 1},
     "moth": {"hp": 52, "def": 0, "speed": 1.55, "gold": 20, "leak": 1, "shield": 0, "split": 0, "flying": 1},
     "bomber": {"hp": 88, "def": 2, "speed": 1.2, "gold": 28, "leak": 2, "shield": 0, "split": 0, "flying": 1},
+    "volt_mite": {"hp": 28, "def": 0, "speed": 2.8, "gold": 14, "leak": 1, "shield": 0, "split": 0},
+    "razorback": {"hp": 150, "def": 6, "speed": 0.86, "gold": 36, "leak": 1, "shield": 0, "split": 0},
+    "crystal_guard": {"hp": 112, "def": 2, "speed": 1.0, "gold": 32, "leak": 1, "shield": 72, "split": 0},
+    "broodling": {"hp": 64, "def": 1, "speed": 1.48, "gold": 22, "leak": 1, "shield": 0, "split": 3},
+    "phase_wisp": {"hp": 46, "def": 0, "speed": 2.35, "gold": 22, "leak": 1, "shield": 0, "split": 0, "flying": 1},
+    "sunskipper": {"hp": 70, "def": 1, "speed": 1.82, "gold": 28, "leak": 1, "shield": 34, "split": 0, "flying": 1},
+    "null_drone": {"hp": 108, "def": 3, "speed": 1.26, "gold": 36, "leak": 2, "shield": 0, "split": 0, "flying": 1},
+    "siege_crawler": {"hp": 270, "def": 10, "speed": 0.56, "gold": 52, "leak": 2, "shield": 0, "split": 0},
+    "repair_beetle": {"hp": 98, "def": 2, "speed": 1.06, "gold": 30, "leak": 1, "shield": 38, "split": 0},
+    "mirror_hydra": {"hp": 138, "def": 4, "speed": 1.12, "gold": 40, "leak": 1, "shield": 0, "split": 2},
+    "boss_warden": {"hp": 800, "def": 8, "speed": 0.66, "gold": 145, "leak": 3, "shield": 0, "split": 0},
+    "boss_siren": {"hp": 800, "def": 7, "speed": 0.82, "gold": 165, "leak": 3, "shield": 0, "split": 0},
+    "boss_colossus": {"hp": 1800, "def": 12, "speed": 0.52, "gold": 190, "leak": 3, "shield": 0, "split": 0},
+    "boss_swarmcore": {"hp": 1950, "def": 9, "speed": 0.9, "gold": 210, "leak": 3, "shield": 0, "split": 0},
+    "boss_singularity": {"hp": 2200, "def": 14, "speed": 0.62, "gold": 250, "leak": 3, "shield": 0, "split": 0},
 }
+
+BOSS_IDS_BY_LEVEL = {5: "boss_warden", 10: "boss_siren", 15: "boss_colossus", 20: "boss_swarmcore", 25: "boss_singularity", 30: "boss_singularity"}
+
+
+def is_boss_id(enemy_id: str) -> bool:
+    return enemy_id == "boss" or enemy_id.startswith("boss_")
 
 NAMES = {
     1: ("第1关：学转弯", "在转弯内侧摆塔。"),
@@ -408,6 +429,16 @@ def unlocked_towers(cleared_before: int) -> list[str]:
         towers.append("mine")
     if cleared_before >= 9:
         towers.append("relay")
+    if cleared_before >= 11:
+        towers.append("arc")
+    if cleared_before >= 14:
+        towers.append("bastion")
+    if cleared_before >= 17:
+        towers.append("tempest")
+    if cleared_before >= 20:
+        towers.append("frostline")
+    if cleared_before >= 23:
+        towers.append("chrono")
     return towers
 
 
@@ -428,7 +459,7 @@ def enemy_ehp(eid: str, enemy_level: int, hp_scale: float, nightmare: bool = Fal
     # 防御使有效血量上升（近似）
     hp *= 1.0 + b["def"] * 0.04
     if nightmare:
-        hp *= NM_BOSS_HP_MULT if eid == "boss" else NM_HP_MULT
+        hp *= NM_BOSS_HP_MULT if is_boss_id(eid) else NM_HP_MULT
     return hp
 
 
@@ -440,7 +471,7 @@ def transit_time(eid: str, path_cells: float, tech: dict, nightmare: bool = Fals
     spd = b["speed"] * MOVE_SCALE * (1.0 - float(tech.get("enemy_speed_reduction", 0)))
     spd *= 1.0 - float(tech.get("slow_bonus", 0)) * 0.45
     if nightmare:
-        spd *= NM_BOSS_SPD_MULT if eid == "boss" else NM_SPD_MULT
+        spd *= NM_BOSS_SPD_MULT if is_boss_id(eid) else NM_SPD_MULT
     spd = max(spd, 8.0)
     return (cells * CELL_PX) / spd
 
@@ -452,9 +483,9 @@ def estimate_board_dps(level_id: int, energy_budget: float, tech: dict, vs_boss:
     counts = {t: 0 for t in towers}
     max_towers = min(12, 4 + level_id // 3)
     if vs_boss:
-        order = [t for t in ["hammer", "mine", "pulse", "prism", "gravity", "relay"] if t in towers]
+        order = [t for t in ["bastion", "hammer", "tempest", "arc", "mine", "pulse", "prism", "frostline", "gravity", "chrono", "relay"] if t in towers]
     else:
-        order = [t for t in ["pulse", "prism", "hammer", "mine", "gravity", "relay"] if t in towers]
+        order = [t for t in ["pulse", "prism", "arc", "tempest", "hammer", "bastion", "mine", "frostline", "gravity", "chrono", "relay"] if t in towers]
     guard = 0
     while spend > 0 and guard < 50:
         guard += 1
@@ -531,7 +562,7 @@ def estimate_level_pressure(level: dict, tech: dict, nightmare: bool = False) ->
             if ENEMY_BASE[eid].get("flying"):
                 flying_ehp += ehp
             gold += ENEMY_BASE[eid]["gold"] * cnt
-            if eid == "boss":
+            if is_boss_id(eid):
                 has_boss = True
                 boss_ehp += ehp
             # 波内通过时间压力
@@ -563,7 +594,7 @@ def estimate_level_pressure(level: dict, tech: dict, nightmare: bool = False) ->
     boss_ratio = 0.0
     if has_boss:
         boss_dps, _, _ = estimate_board_dps(int(level["id"]), energy, tech_est, True)
-        boss_tt = transit_time("boss", avg_path, tech, nightmare)
+        boss_tt = transit_time(next((sp["enemy"] for wave in level["waves"] for sp in wave["spawns"] if is_boss_id(sp["enemy"])), "boss"), avg_path, tech, nightmare)
         boss_ratio = boss_ehp / max(boss_dps * boss_tt * 0.9, 1.0)
         ratio = max(ratio, boss_ratio * 0.85 + ratio * 0.15)
 
@@ -641,19 +672,31 @@ def theme_spawns(theme: str, level_id: int, wi: int, active: int, paths: list[st
     if theme == "swarm":
         for pi in range(active):
             share = max(4, base_count // max(active, 1))
-            sk = max(2, int(share * 0.62))
+            sk = max(2, int(share * 0.52))
+            if level_id >= 6:
+                vm = max(1, int(share * 0.16))
+                _add_spawn(spawns, "volt_mite", vm, max(0.2, fast - 0.04), paths[pi])
+                sk = max(2, sk - vm)
             _add_spawn(spawns, "skitter", sk, fast, paths[pi])
-            _add_spawn(spawns, "scout", max(2, share - sk), fast + 0.06, paths[pi])
+            _add_spawn(spawns, "scout", max(2, share - sk - (int(share * 0.16) if level_id >= 6 else 0)), fast + 0.06, paths[pi])
+            if level_id == 4:
+                _add_spawn(spawns, "splitter", 1, mid, paths[pi])
         return spawns
 
     if theme == "armor":
         for pi in range(active):
             share = max(3, int(base_count * 0.52) // max(active, 1))
             tanks = max(2, int(share * 0.72))
+            if level_id >= 10:
+                _add_spawn(spawns, "crystal_guard", 1, mid * 1.08, paths[pi])
             if level_id >= 8:
-                bw = max(1, tanks // 3)
-                _add_spawn(spawns, "bulwark", bw, slow, paths[pi])
-                _add_spawn(spawns, "armor", max(1, tanks - bw), mid, paths[pi])
+                heavy = max(1, tanks // 3)
+                if level_id >= 18:
+                    _add_spawn(spawns, "siege_crawler", max(1, heavy // 2), slow * 1.12, paths[pi])
+                    heavy = max(1, heavy - max(1, heavy // 2))
+                _add_spawn(spawns, "bulwark", heavy, slow, paths[pi])
+                _add_spawn(spawns, "razorback", max(1, tanks // 4), mid, paths[pi])
+                _add_spawn(spawns, "armor", max(1, tanks - heavy - max(1, tanks // 4)), mid, paths[pi])
             else:
                 _add_spawn(spawns, "armor", tanks, mid, paths[pi])
             _add_spawn(spawns, "scout", max(1, share - tanks), fast, paths[pi])
@@ -663,7 +706,12 @@ def theme_spawns(theme: str, level_id: int, wi: int, active: int, paths: list[st
         for pi in range(active):
             share = max(3, int(base_count * 0.55) // max(active, 1))
             sh = max(2, int(share * 0.55))
+            if level_id >= 10:
+                _add_spawn(spawns, "crystal_guard", max(1, sh // 2), mid * 1.04, paths[pi])
+                sh = max(1, sh - max(1, sh // 2))
             _add_spawn(spawns, "shield", sh, mid, paths[pi])
+            if level_id >= 16:
+                _add_spawn(spawns, "repair_beetle", max(1, int(share * 0.14)), slow, paths[pi])
             _add_spawn(spawns, "armor", max(1, int(share * 0.25)), slow, paths[pi])
             _add_spawn(spawns, "scout", max(1, share - sh - int(share * 0.25)), fast, paths[pi])
         return spawns
@@ -672,6 +720,11 @@ def theme_spawns(theme: str, level_id: int, wi: int, active: int, paths: list[st
         for pi in range(active):
             share = max(3, int(base_count * 0.58) // max(active, 1))
             sp = max(2, int(share * 0.45))
+            if level_id >= 12:
+                _add_spawn(spawns, "broodling", max(1, sp // 2), mid, paths[pi])
+                sp = max(1, sp - max(1, sp // 2))
+            if level_id >= 22:
+                _add_spawn(spawns, "mirror_hydra", max(1, sp // 3), mid * 1.06, paths[pi])
             _add_spawn(spawns, "splitter", sp, mid, paths[pi])
             _add_spawn(spawns, "scout", max(2, share - sp), fast, paths[pi])
         return spawns
@@ -682,6 +735,12 @@ def theme_spawns(theme: str, level_id: int, wi: int, active: int, paths: list[st
             fly_types.append("moth")
         if level_id >= 12:
             fly_types.append("bomber")
+        if level_id >= 10:
+            fly_types.append("phase_wisp")
+        if level_id >= 16:
+            fly_types.append("sunskipper")
+        if level_id >= 22:
+            fly_types.append("null_drone")
         fly_n = max(6, int(base_count * 0.72))
         per = max(2, fly_n // max(len(paths), 1))
         for i, pid in enumerate(paths[: max(active, 1)]):
@@ -692,11 +751,18 @@ def theme_spawns(theme: str, level_id: int, wi: int, active: int, paths: list[st
                 alt = fly_types[(i + 1) % len(fly_types)]
                 if alt != eid:
                     _add_spawn(spawns, alt, max(1, n // 3), max(0.4, 0.9 - level_id * 0.008), pid)
+        if level_id >= 16:
+            _add_spawn(spawns, "sunskipper", max(2, fly_n // 9), max(0.34, 0.82 - level_id * 0.006), paths[-1])
+        if level_id >= 10:
+            _add_spawn(spawns, "phase_wisp", max(1, fly_n // 12), max(0.3, 0.78 - level_id * 0.006), paths[0])
+        if level_id >= 22:
+            _add_spawn(spawns, "null_drone", max(1, fly_n // 12), max(0.42, 0.94 - level_id * 0.006), paths[0])
         _add_spawn(spawns, "scout", max(2, base_count // 8), mid, paths[0])
         return spawns
 
     # boss：本体 + 轻侧翼，不把所有种类塞进来
-    _add_spawn(spawns, "boss", 1, 2.0, "A")
+    boss_id = BOSS_IDS_BY_LEVEL.get(level_id, "boss")
+    _add_spawn(spawns, boss_id, 1, 2.0, "A")
     flank = max(5, int(5 + level_id * 0.28))
     if len(paths) >= 2:
         _add_spawn(spawns, "skitter", flank, max(0.35, 0.72 - level_id * 0.006), "B")
@@ -749,10 +815,10 @@ def gen_waves(
 
         if not (boss_finale and wi == n):
             for sp in spawns:
-                if sp["enemy"] != "boss":
+                if not is_boss_id(sp["enemy"]):
                     sp["count"] = max(1, int(round(sp["count"] * wave_scale / max(intensity, 0.01) * (0.9 + 0.1 * intensity))))
         for sp in spawns:
-            if sp["enemy"] != "boss":
+            if not is_boss_id(sp["enemy"]):
                 if count_mult != 1.0:
                     sp["count"] = max(sp["count"] + 1, int(round(sp["count"] * count_mult)))
                 if interval_mult != 1.0:
@@ -877,7 +943,7 @@ def bump_waves_to_count(waves: list, target: int) -> None:
     scale = float(target) / max(float(total), 1.0)
     for wave in waves:
         for sp in wave.get("spawns", []):
-            if sp.get("enemy") == "boss":
+            if is_boss_id(str(sp.get("enemy", ""))):
                 continue
             sp["count"] = max(int(sp.get("count", 1)) + 1, int(round(int(sp.get("count", 1)) * scale)))
 
@@ -1305,6 +1371,11 @@ def main() -> None:
             {"tower_id": "gravity", "after_level": 4, "hint": "通关第4关后解锁"},
             {"tower_id": "mine", "after_level": 7, "hint": "通关第7关后解锁"},
             {"tower_id": "relay", "after_level": 9, "hint": "通关第9关后解锁"},
+            {"tower_id": "arc", "after_level": 11, "hint": "通关第11关后解锁"},
+            {"tower_id": "bastion", "after_level": 14, "hint": "通关第14关后解锁"},
+            {"tower_id": "tempest", "after_level": 17, "hint": "通关第17关后解锁"},
+            {"tower_id": "frostline", "after_level": 20, "hint": "通关第20关后解锁"},
+            {"tower_id": "chrono", "after_level": 23, "hint": "通关第23关后解锁"},
         ],
         "enemy_first_level": {
             "scout": 1,
@@ -1317,6 +1388,21 @@ def main() -> None:
             "bulwark": 8,
             "bomber": 12,
             "boss": 5,
+            "volt_mite": 6,
+            "razorback": 8,
+            "crystal_guard": 10,
+            "broodling": 12,
+            "phase_wisp": 10,
+            "sunskipper": 16,
+            "null_drone": 22,
+            "siege_crawler": 18,
+            "repair_beetle": 16,
+            "mirror_hydra": 22,
+            "boss_warden": 5,
+            "boss_siren": 10,
+            "boss_colossus": 15,
+            "boss_swarmcore": 20,
+            "boss_singularity": 25,
         },
     }
     UNLOCK_PATH.write_text(json.dumps(unlock, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

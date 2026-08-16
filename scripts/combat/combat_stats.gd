@@ -22,6 +22,11 @@ static func get_enemy_def(enemy_id: String) -> Dictionary:
 	return {}
 
 
+static func is_boss_enemy(enemy_id: String) -> bool:
+	var def := get_enemy_def(enemy_id)
+	return bool(def.get("is_boss", false)) or enemy_id == "boss"
+
+
 static func get_level_balance(level_id: int) -> Dictionary:
 	for lv in _balance().get("levels", []):
 		if int(lv.get("id", 0)) == level_id:
@@ -62,7 +67,7 @@ static func get_tower_combat(tower_id: String, level: int, branch_id: String = "
 	stats["tower_id"] = tower_id
 	stats["level"] = level
 	stats["branch_id"] = branch_id
-	var default_air := tower_id in ["pulse", "prism", "gravity", "ossuary", "arcanist", "wyrm", "lich"]
+	var default_air := tower_id in ["pulse", "prism", "gravity", "arc", "tempest", "frostline", "chrono", "ossuary", "arcanist", "wyrm", "lich"]
 	stats["hits_flying"] = bool(def.get("hits_flying", default_air))
 	stats["prefer_flying"] = bool(def.get("prefer_flying", tower_id in ["pulse", "prism", "arcanist"]))
 	return stats
@@ -111,6 +116,8 @@ static func get_enemy_combat(enemy_id: String, hp_scale: float = 1.0, enemy_leve
 	stats["leak_damage"] = int(def.get("leak_damage", 1))
 	stats["split_count"] = int(def.get("split_count", 0))
 	stats["split_hp_ratio"] = float(def.get("split_hp_ratio", 0.55))
+	stats["split_id"] = str(def.get("split_id", "scout"))
+	stats["is_boss"] = bool(def.get("is_boss", false)) or enemy_id == "boss"
 	stats["phases"] = def.get("phases", [])
 	return stats
 

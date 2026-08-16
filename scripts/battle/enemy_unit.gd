@@ -25,6 +25,7 @@ var _facing: float = 0.0
 var _prev_facing: float = 0.0
 var _bank: float = 0.0
 var _is_flying: bool = false
+var _is_boss: bool = false
 var _fly_points: PackedVector2Array = PackedVector2Array()
 var _fly_index: int = 0
 var _fly_target: Vector2 = Vector2.ZERO
@@ -62,11 +63,12 @@ func setup(id: String, path: Path2D, hp_scale: float = 1.0, enemy_level: int = 1
 	_speed = float(_stats.get("move_speed", 1.0)) * 32.0 * clampf(speed_mult, 0.7, 1.0)
 	_shield_hp = float(_stats.get("shield_hp", 0)) * shield_scale
 	_is_flying = bool(_stats.get("is_flying", false))
+	_is_boss = bool(_stats.get("is_boss", false))
 	_loco_kind = _Locomotion.kind(enemy_id, _is_flying)
 	_sprite_size = _Locomotion.sprite_size(enemy_id)
 	_gait = randf() * TAU
 	_ensure_visuals()
-	if enemy_id == "boss":
+	if _is_boss:
 		scale = Vector2(1.85, 1.85)
 	if _path != null and not _is_flying:
 		_init_facing_from_path()
@@ -319,7 +321,7 @@ func _update_overlay() -> void:
 		_shadow.scale = Vector2(_sprite_size / 128.0 * (1.12 - _pose_height * 0.18), 0.38)
 	if _hp_bar != null:
 		_hp_bar.value = clampf(_hp / maxf(_max_hp, 1.0), 0.0, 1.0) * 100.0
-		_hp_bar.position.y = -40.0 if enemy_id == "boss" else -35.0
+		_hp_bar.position.y = -40.0 if _is_boss else -35.0
 		var ratio := clampf(_hp / maxf(_max_hp, 1.0), 0.0, 1.0)
 		_hp_bar.texture_progress = GameArt.vfx_tex("hp_green" if ratio >= 0.55 else ("hp_yellow" if ratio >= 0.28 else "hp_red"))
 	if _shield_fx != null:
@@ -359,8 +361,8 @@ func take_damage(amount: float, slow_on_hit: float = 0.0, _armor_pierce: float =
 	_check_boss_phases()
 	if _hp <= 0.0:
 		var split_n := int(_stats.get("split_count", 0))
-		if split_n > 0 and enemy_id == "splitter":
-			request_split.emit("scout", split_n, _progress)
+		if split_n > 0:
+			request_split.emit(str(_stats.get("split_id", "scout")), split_n, _progress)
 		if is_in_group("enemies"):
 			remove_from_group("enemies")
 		died.emit()
@@ -368,7 +370,7 @@ func take_damage(amount: float, slow_on_hit: float = 0.0, _armor_pierce: float =
 
 
 func _check_boss_phases() -> void:
-	if enemy_id != "boss" or _max_hp <= 0.0:
+	if not _is_boss or _max_hp <= 0.0:
 		return
 	var phases: Array = _stats.get("phases", [])
 	if phases.is_empty():

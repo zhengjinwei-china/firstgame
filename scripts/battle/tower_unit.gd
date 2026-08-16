@@ -253,7 +253,7 @@ func _fire_at(target: Node2D, nearby: Array = []) -> void:
 	var eid := ""
 	if target.has_method("get_enemy_id"):
 		eid = str(target.get_enemy_id())
-	if eid == "boss":
+	if CombatStats.is_boss_enemy(eid):
 		raw *= 1.0 + float(tech.get("boss_damage", 0.0))
 	if target.has_method("is_flying_enemy") and target.is_flying_enemy():
 		raw *= 1.0 + float(tech.get("flying_damage", 0.0))
@@ -273,7 +273,7 @@ func _fire_at(target: Node2D, nearby: Array = []) -> void:
 	var dmg := CombatStats.calc_damage(raw, crit_rate, crit_dmg, target_def, armor_pierce)
 	var execute_ratio := float(_stats.get("execute_hp_ratio", 0.0))
 	var executed := false
-	if execute_ratio > 0.0 and eid != "boss" and target.has_method("get_hp_ratio"):
+	if execute_ratio > 0.0 and not CombatStats.is_boss_enemy(eid) and target.has_method("get_hp_ratio"):
 		if float(target.get_hp_ratio()) <= execute_ratio:
 			dmg *= 6.0
 			executed = true

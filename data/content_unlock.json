@@ -19,24 +19,31 @@
       "tower_id": "relay",
       "after_level": 9,
       "hint": "通关第9关后解锁"
-    }
-  ],
-  "fragment_shop": [
-    {
-      "tower_id": "ossuary",
-      "cost": 8
     },
     {
-      "tower_id": "arcanist",
-      "cost": 12
+      "tower_id": "arc",
+      "after_level": 11,
+      "hint": "通关第11关后解锁"
     },
     {
-      "tower_id": "wyrm",
-      "cost": 16
+      "tower_id": "bastion",
+      "after_level": 14,
+      "hint": "通关第14关后解锁"
     },
     {
-      "tower_id": "lich",
-      "cost": 20
+      "tower_id": "tempest",
+      "after_level": 17,
+      "hint": "通关第17关后解锁"
+    },
+    {
+      "tower_id": "frostline",
+      "after_level": 20,
+      "hint": "通关第20关后解锁"
+    },
+    {
+      "tower_id": "chrono",
+      "after_level": 23,
+      "hint": "通关第23关后解锁"
     }
   ],
   "enemy_first_level": {
@@ -49,6 +56,21 @@
     "moth": 7,
     "bulwark": 8,
     "bomber": 12,
-    "boss": 5
+    "boss": 5,
+    "volt_mite": 6,
+    "razorback": 8,
+    "crystal_guard": 10,
+    "broodling": 12,
+    "phase_wisp": 10,
+    "sunskipper": 16,
+    "null_drone": 22,
+    "siege_crawler": 18,
+    "repair_beetle": 16,
+    "mirror_hydra": 22,
+    "boss_warden": 5,
+    "boss_siren": 10,
+    "boss_colossus": 15,
+    "boss_swarmcore": 20,
+    "boss_singularity": 25
   }
 }

@@ -14,7 +14,15 @@ static var _grids_ready := false
 
 
 static func kind(enemy_id: String, is_flying: bool) -> String:
+	if enemy_id in ["boss", "boss_warden", "boss_siren", "boss_colossus", "boss_swarmcore", "boss_singularity"]:
+		return "octopod"
 	if is_flying:
+		if enemy_id == "phase_wisp":
+			return "moth"
+		if enemy_id == "sunskipper":
+			return "hornet"
+		if enemy_id == "null_drone":
+			return "hover"
 		if enemy_id == "bomber":
 			return "hover"
 		if enemy_id == "moth":
@@ -24,9 +32,11 @@ static func kind(enemy_id: String, is_flying: bool) -> String:
 		return "octopod"
 	if enemy_id == "skitter":
 		return "hex_fast"
+	if enemy_id == "volt_mite":
+		return "hex_fast"
 	if enemy_id == "scout":
 		return "hex_scout"
-	if enemy_id in ["armor", "bulwark"]:
+	if enemy_id in ["armor", "bulwark", "razorback", "siege_crawler", "repair_beetle"]:
 		return "hex_heavy"
 	return "hex_mid"
 
@@ -57,10 +67,14 @@ static func sprite_size(enemy_id: String) -> float:
 	var s := 48.0
 	if enemy_id == "boss":
 		s *= 1.55
+	elif enemy_id in ["boss_warden", "boss_siren", "boss_colossus", "boss_swarmcore", "boss_singularity"]:
+		s *= 1.55
 	elif enemy_id in ["scout", "skitter"]:
 		s *= 0.92
-	elif enemy_id == "bulwark":
+	elif enemy_id in ["bulwark", "siege_crawler"]:
 		s *= 1.06
+	elif enemy_id in ["razorback", "crystal_guard", "repair_beetle", "mirror_hydra"]:
+		s *= 1.02
 	return s
 
 

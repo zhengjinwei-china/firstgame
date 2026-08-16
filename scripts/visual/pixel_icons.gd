@@ -53,6 +53,11 @@ static func get_branch_color(branch_id: String) -> Color:
 		"freeze": return Color("#67E8F9")
 		"flame": return Color("#FB923C")
 		"lance": return Color("#FDE047")
+		"cloud": return Color("#A786FF")
+		"impact": return Color("#FF9C52")
+		"shard": return Color("#75F0E8")
+		"haste": return Color("#FFD166")
+		"refraction": return Color("#68D391")
 		_: return Color("#00E5FF")
 
 
